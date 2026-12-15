@@ -33,7 +33,7 @@ field('f4')+': '+String(data.get('message')||'').trim()
 ].join('\n');
 const url='https://wa.me/'+M.wa+'?text='+encodeURIComponent(message);
 st.textContent=M.ready;
-try{const popup=window.open(url,'_blank');if(popup)popup.opener=null;else window.location.href=url}
+try{window.location.assign(url)}
 catch(err){st.textContent=M.fail}
 });
 }})();
