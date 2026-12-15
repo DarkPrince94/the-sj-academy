@@ -25,3 +25,10 @@ Assumption: the instruction did not name the variant; the tagline-free header lo
 
 
 Owner confirmation — 15 Dec 2026: tagline-free header lockup is the approved variant; full logo remains in footer and elsewhere. No final site acceptance implied.
+
+
+## Desktop homepage hero layout — 16 Dec 2026
+- Added a desktop-only two-column homepage hero: image on the left, text on the right.
+- Scope is limited to `@media (min-width: 901px)`; existing tablet/mobile layout rules were not changed.
+- Urdu text remains right-aligned; image/text visual positions are consistent across languages.
+- Pending automated QA and owner review. Not merged or deployed.
