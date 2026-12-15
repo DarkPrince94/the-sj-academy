@@ -595,7 +595,7 @@ The above are optional follow-up/operational items, not open website-build defec
 ### 18.7 Closeout governance
 
 - This §18 is the current source of truth where it conflicts with earlier planning snapshots or interim statuses. Earlier dated records are preserved as history, not silently erased.
-- The source filename remains `The_SJ_Academy_Master_Development_Log_v1.3.md` because build.py and qa.py consume that exact path. The document's internal revision is 1.4; a future path rename must update those references in the same reviewed change.
+- The source filename remains `The_SJ_Academy_Master_Development_Log_v1.3.md` because build.py and qa.py consume that exact path. The document's internal revision is 1.5; a future path rename must update those references in the same reviewed change.
 - No new feature work, external account setup, form activation, Google Business Profile work or deployment is implied by this documentation closeout.
 - Any future change requires a new, specifically scoped owner instruction and a fresh dated log entry.
 
