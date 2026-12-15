@@ -128,7 +128,7 @@ with sync_playwright() as p:
             pg.click('.mt');pg.click('nav a[href="/en/about/"]');pg.wait_for_url('**/en/about/');ok(f'{dev} menu: opens, Escape closes, link navigates and menu closes afterwards',o1 and not o2 and not pg.evaluate("document.getElementById('nav').classList.contains('open')"))
         if dev=='mobile':
             pg.goto(B+'/ur/');r=pg.evaluate("()=>({runs:document.querySelectorAll('.en-run[lang=en][dir=ltr]').length,font:getComputedStyle(document.querySelector('.en-run')).fontFamily,h2:parseFloat(getComputedStyle(document.querySelector('h2')).fontSize),h3:parseFloat(getComputedStyle(document.querySelector('h3')).fontSize)})")
-            ok('Urdu mobile: embedded English isolated and rendered in Inter',r.runs>0&&r.font.includes('Inter'),r)
+            ok('Urdu mobile: embedded English isolated and rendered in Inter',r.runs > 0 and 'Inter' in r.font,r)
             ok('mobile heading sizes increased (h2 ≥ 40px, h3 ≥ 25px)',r.h2>=40&&r.h3>=25,r)
         ctx.close()
     for l in('en','ur'):
