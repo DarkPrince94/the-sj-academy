@@ -36,7 +36,7 @@ Owner confirmation — 15 Dec 2026: tagline-free header lockup is the approved v
 - Live website: https://darkprince94.github.io/the-sj-academy/
 - Owner checked the live menu and confirmed it works; owner then declared the website complete.
 - Project status: **complete and accepted**.
-- Explicit non-blocking limitations: enquiry form remains inactive until an owner-approved destination is configured; Safari/Firefox, screen-reader and Lighthouse/Core Web Vitals testing were not performed; external service hand-off and live map rendering were not independently exercised; Google Business Profile work remains deferred.
+- At the time of this 15 December closeout entry, the enquiry form was inactive. PR #4 later replaced it with a WhatsApp hand-off; see the Contact release corrections entry below. Safari/Firefox, screen-reader and Lighthouse/Core Web Vitals testing were not performed; external service hand-off and live map rendering were not independently exercised; Google Business Profile work remains deferred.
 
 
 ---
