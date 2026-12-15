@@ -25,3 +25,15 @@ Assumption: the instruction did not name the variant; the tagline-free header lo
 
 
 Owner confirmation — 15 Dec 2026: tagline-free header lockup is the approved variant; full logo remains in footer and elsewhere. No final site acceptance implied.
+
+
+---
+# Final release closeout — 15 Dec 2026
+
+- PR #2 merged: https://github.com/DarkPrince94/the-sj-academy/pull/2 (merge commit `858834d2cc2df8bb877bb940612b22dfd30ad834046b4f2af616f04341862df1`). The sticky-header backdrop-filter issue was removed; the mobile panel receives explicit viewport sizing and scrolling; Playwright now asserts actual desktop/mobile/tablet menu visibility.
+- Final QA workflow run #10: 72 passed, 0 failed. Evidence artifact: `sj-academy-qa-evidence`, ID `16903380924`. https://github.com/DarkPrince94/the-sj-academy/actions/runs/49587217666
+- Deployment workflow run #5 succeeded and published the merge commit to GitHub Pages: https://github.com/DarkPrince94/the-sj-academy/actions/runs/49587217528
+- Live website: https://darkprince94.github.io/the-sj-academy/
+- Owner checked the live menu and confirmed it works; owner then declared the website complete.
+- Project status: **complete and accepted**.
+- Explicit non-blocking limitations: enquiry form remains inactive until an owner-approved destination is configured; Safari/Firefox, screen-reader and Lighthouse/Core Web Vitals testing were not performed; external service hand-off and live map rendering were not independently exercised; Google Business Profile work remains deferred.
