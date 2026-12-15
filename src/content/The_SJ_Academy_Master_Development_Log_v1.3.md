@@ -506,3 +506,14 @@ Implemented on feature branch `fix/header-menu-visibility` (reported): removed t
 Changed files: `src/css/style.css`, `qa.py`. No content, brand, approved page layout or deployment configuration changed.
 
 Status: Implemented (reported) on feature branch; pull request #2 opened. Automated checks have not yet run for this branch; no successful new QA evidence, merge, deployment, independent live verification or owner acceptance is claimed. Deployment remains on hold pending passing checks and explicit owner approval.
+
+
+## Change record — 15 December 2026
+
+### Contact email and WhatsApp enquiry form (review pending)
+
+- Added the public contact email **thesjacademy@gmail.com** to the English and Urdu Contact pages, with a working `mailto:` link.
+- Added the same email address to the shared site footer and the organisation's structured metadata.
+- Added a language-appropriate email label and envelope icon to the Contact details section.
+- The free WhatsApp enquiry hand-off is being reviewed in pull request #4. It opens a prefilled message to the Academy's existing WhatsApp number; visitors must press Send themselves.
+- Automated checks and manual device verification are pending. These changes are not approved for publication, merged, or deployed. Explicit owner approval remains required before merge/deployment.

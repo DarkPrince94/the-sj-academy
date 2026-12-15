@@ -160,12 +160,27 @@ with sync_playwright() as p:
     ctx.close()
     ctx=br.new_context(viewport={'width':1440,'height':900});pg=ctx.new_page()
     for l in('en','ur'):
-        pg.goto(B+path(l,'contact'));pg.click('#enq button');e1=pg.evaluate("[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length");pg.fill('#f1','Test name');pg.fill('#f2','03122833429');pg.fill('#f4','Hello');pg.click('#enq button')
-        r=pg.evaluate("()=>({st:document.querySelector('#enq [role=status]').textContent,v:document.getElementById('f4').value,fs:parseFloat(getComputedStyle(document.querySelector('#enq label')).fontSize),dir:getComputedStyle(document.querySelector('#enq label')).direction,ta:getComputedStyle(document.querySelector('#enq label')).textAlign,ic:document.querySelector('.row .ic').getBoundingClientRect().left>document.querySelector('.row h3').getBoundingClientRect().left})")
-        ok(f'{l} form: validation errors shown, "not active" notice (no false success), entries kept',e1==2 and 'ال' in r['st'] if l=='ur' else e1==2 and 'active' in r['st'] and r['v']=='Hello',r)
+        pg.goto(B+path(l,'contact'))
+        pg.click('#enq button');e1=pg.evaluate("[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length")
+        pg.evaluate("window.__submitCount=0;document.getElementById('enq').addEventListener('submit',()=>window.__submitCount++,true)")
+        pg.fill('#f1','Test name');pg.fill('#f2','03122833429');pg.select_option('#f3',index=1);pg.fill('#f4','Hello')
+        r=pg.evaluate("()=>({st:document.querySelector('#enq [role=status]').textContent,v:document.getElementById('f4').value,fs:parseFloat(getComputedStyle(document.querySelector('#enq label')).fontSize),dir:getComputedStyle(document.querySelector('#enq label')).direction,ta:getComputedStyle(document.querySelector('#enq label')).textAlign,ic:document.querySelector('.row .ic').getBoundingClientRect().left>document.querySelector('.row h3').getBoundingClientRect().left,values:[...document.querySelectorAll('#enq [data-req]')].map(x=>({id:x.id,value:x.value,invalid:x.getAttribute('aria-invalid'),error:x.parentElement.querySelector('.er').textContent})),errorsAfter:[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length,submitCount:window.__submitCount,wa:document.getElementById('enq').dataset.wa,lang:document.getElementById('enq').dataset.lang})")
+        pg.route("https://wa.me/**",lambda route:route.abort())
+        with pg.expect_request(lambda request:request.url.startswith('https://wa.me/'),timeout=10000) as request_info:
+            pg.click('#enq button')
+        opened_url=request_info.value.url
+        r['url']=opened_url
+        try:
+            from urllib.parse import urlparse,parse_qs
+            msg=parse_qs(urlparse(r['url']).query).get('text',[''])[0]
+        except Exception:msg=''
+        expected=('دی ایس جے اکیڈمی' in msg and 'Test name' in msg and '03122833429' in msg and 'Hello' in msg) if l=='ur' else ('New enquiry' in msg and 'Test name' in msg and '03122833429' in msg and 'Hello' in msg)
+        ok(f'{l} form: all four fields required; WhatsApp URL contains enquiry; entries kept',e1==4 and r['url'].startswith('https://wa.me/923122833429?text=') and expected and r['v']=='Hello',{'initial_errors':e1,'errors_after_submit':r['errorsAfter'],'field_states':r['values'],'submit_events':r['submitCount'],'form_wa':r['wa'],'form_lang':r['lang'],'status':r['st'],'url':r['url'],'message':msg})
         if l=='ur':ok('ur contact: icons right of text; form labels larger, RTL, start(right)-aligned',r['ic'] and r['fs']>20 and r['dir']=='rtl' and r['ta']=='start',r)
     pg.goto(B+'/ur/admissions/');v=pg.evaluate("()=>[...document.querySelectorAll('.st')].map(s=>{const n=s.querySelector('.num').getBoundingClientRect(),h=s.querySelector('h3').getBoundingClientRect(),b=s.getBoundingClientRect();return [n.left>h.left,Math.abs((n.top+n.bottom)/2-(b.top+b.bottom)/2)<8]})");ok('ur admissions: step numbers on far right, vertically centred',all(a and b for a,b in v),v)
     pg.goto(B+'/en/contact/');h=pg.evaluate("[...document.querySelectorAll('a')].map(a=>a.href)");ok('contact links: tel, WhatsApp, Maps, Instagram, Facebook exact',all(x in h for x in('tel:+923122833429','https://wa.me/923122833429','https://maps.app.goo.gl/KCZ2kx9MxBBRGUBq6','https://www.instagram.com/thesjacademy/','https://www.facebook.com/p/The-SJ-Academy-61592103922502/')))
+    ok('English contact email: visible and opens mail app', 'thesjacademy@gmail.com' in pg.locator('body').inner_text() and pg.locator('a[href="mailto:thesjacademy@gmail.com"]').count()==2)
+    pg.goto(B+'/ur/contact/');ok('Urdu contact email: visible and opens mail app', 'thesjacademy@gmail.com' in pg.locator('body').inner_text() and pg.locator('a[href="mailto:thesjacademy@gmail.com"]').count()==2)
     pg.goto(B+'/en/');pg.keyboard.press('Tab');f1=pg.evaluate("document.activeElement.className");[pg.keyboard.press('Tab') for _ in range(3)];ow=pg.evaluate("parseFloat(getComputedStyle(document.activeElement).outlineWidth)");ok('keyboard: skip link first, visible focus outline',f1=='skip' and ow>=2,(f1,ow))
     ctx.close();ctx=br.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce');pg=ctx.new_page();pg.goto(B+'/en/');q=pg.evaluate("()=>[[...document.querySelectorAll('.rv')].every(e=>getComputedStyle(e).opacity==='1'),getComputedStyle(document.querySelector('.mt2')).animationName]");ok('reduced motion: content visible, marquee stopped',q[0] and q[1]=='none',q);ctx.close();br.close()
 stop_server()
@@ -176,7 +191,7 @@ open(REPORT,'w',encoding='utf8').write(f'# QA report (generated by qa.py)\nStatu
 - Safari/Firefox and real phones or tablets; screen-reader testing; Lighthouse/CLS measurement.
 - Reachability of external sites (maps, Instagram, Facebook) and real tel/WhatsApp hand-off: sandbox has no general internet, so only the link targets were checked. The Google Maps embed itself was not rendered.
 - Automatic detection of clipped Urdu dots/diacritics: only visual review of sample screenshots in qa-evidence/.
-- Form delivery: no destination configured, so nothing is sent (by design).
+- Live WhatsApp app launch and actual message delivery were not performed; automated QA verifies the generated prefilled WhatsApp URL and does not send a message.
 - Independent verification (the project is not independently verified or accepted).
 - Logo legibility is judged from measured pixel sizes and a visual look at sample screenshots only.
 ''')
