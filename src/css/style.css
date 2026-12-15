@@ -78,3 +78,19 @@ html[lang=ur] h2{font-size:2.55rem}
 html[lang=ur] h3{font-size:1.65rem;line-height:1.5}
 html[lang=ur] .row h3{font-size:1.5rem}
 }
+
+/* Gulzar typography refinement: improve Urdu readability and prevent clipped/overlapping tall glyphs. Layout and breakpoints remain unchanged. */
+html[lang=ur] body{line-height:2.2}
+html[lang=ur] p{font-size:1.12rem;line-height:2.1}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .big,html[lang=ur] .num{line-height:1.9}
+html[lang=ur] h1{font-size:clamp(2.3rem,5.8vw,5.1rem)}
+html[lang=ur] h2{font-size:clamp(2.1rem,4.9vw,4.3rem)}
+html[lang=ur] .lead,html[lang=ur] .st p,html[lang=ur] .cd p,html[lang=ur] .row p{font-size:1.48rem;line-height:2.15}
+html[lang=ur] .st .num,html[lang=ur] .cd .num{line-height:1.7}
+html[lang=ur] .mt2 span{line-height:1.7}
+html[lang=ur] nav{font-size:1.12rem}
+html[lang=ur] nav a{line-height:1.8}
+html[lang=ur] .pill{font-size:1.08rem;line-height:1.7;padding-block:.4rem}
+html[lang=ur] .loc{font-size:1.12rem}
+html[lang=ur] .btn{line-height:1.8}
+html[lang=ur] .fg p,html[lang=ur] .cp,html[lang=ur] .note,html[lang=ur] .er{font-size:1rem;line-height:1.9}

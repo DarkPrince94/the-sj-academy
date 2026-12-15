@@ -40,3 +40,10 @@ Status: Implemented on preview branch. Automated QA: pending. Independent visual
 - GitHub Actions quality-check run #28 (ID 49630290581): build passed; responsive/content QA 74 passed, 0 failed.
 - QA report and screenshots uploaded as artifact sj-academy-qa-evidence (ID 16922970934).
 - Owner visual review remains pending. Not merged, deployed or accepted.
+
+
+## Gulzar typography refinement — 16 Dec 2026
+- Adjusted Urdu-only font sizes and line heights to improve Gulzar readability, reduce oversized headings, and prevent clipping/overlap in tall glyphs, numbered steps and the programme strip.
+- Increased small Urdu navigation, labels, location and footer text.
+- No page layout, content, colour, image, English type or responsive breakpoint changes.
+- Automated QA and new screenshots pending; not merged or deployed.

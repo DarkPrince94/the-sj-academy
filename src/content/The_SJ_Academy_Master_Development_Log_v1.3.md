@@ -537,3 +537,11 @@ Status: Implemented (reported) on feature branch; pull request #2 opened. Automa
 - QA screenshots and report were uploaded as artifact sj-academy-qa-evidence (artifact ID 16922970934; 7.63 MB).
 - This automated result confirms the existing automated test suite and generated build pass. It is not a substitute for the owner's visual assessment of Gulzar typography across the Urdu pages and devices.
 - Status: **Automated QA passed; owner visual review pending; not accepted, not merged, not deployed.**
+
+
+### Gulzar typography refinement — owner feedback (16 December 2026)
+
+- Owner confirmed the Gulzar typeface looks more professional, but identified overlap in some areas and text that is too small in others.
+- Added targeted Urdu-only typography refinements: increased line-height for Gulzar's taller Nasta'liq glyphs; corrected the step/card number and scrolling programme strip line-height; increased small navigation, label, location and footer text; and made Urdu headings more balanced.
+- Existing page structure, content, colours, images, English typography, responsive breakpoints and layout rules remain unchanged. No changes to the live site.
+- Status: **Refinement implemented on preview branch; automated build and QA pending; owner visual review pending; not merged or deployed.**
