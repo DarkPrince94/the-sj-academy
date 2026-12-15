@@ -169,7 +169,8 @@ with sync_playwright() as p:
         with pg.expect_request(lambda request:request.url.startswith('https://wa.me/'),timeout=10000) as request_info:
             pg.click('#enq button')
         opened_url=request_info.value.url
-        r['url']=opened_url        try:
+        r['url']=opened_url
+        try:
             from urllib.parse import urlparse,parse_qs
             msg=parse_qs(urlparse(r['url']).query).get('text',[''])[0]
         except Exception:msg=''
