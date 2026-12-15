@@ -517,3 +517,11 @@ Status: Implemented (reported) on feature branch; pull request #2 opened. Automa
 - Added a language-appropriate email label and envelope icon to the Contact details section.
 - The free WhatsApp enquiry hand-off is being reviewed in pull request #4. It opens a prefilled message to the Academy's existing WhatsApp number; visitors must press Send themselves.
 - Automated checks and manual device verification are pending. These changes are not approved for publication, merged, or deployed. Explicit owner approval remains required before merge/deployment.
+
+
+## Follow-up change — desktop homepage hero layout — 16 December 2026 (PKT)
+
+- Owner requested a desktop-only rearrangement of the homepage's upper hero section: photograph on the left and heading/introduction/call-to-action text on the right.
+- Strict preservation constraint: do not change the existing mobile/tablet homepage layout. The implementation is isolated to a new `@media (min-width: 901px)` rule in `src/css/style.css`; the existing `max-width: 900px` rules remain unchanged.
+- Urdu desktop layout retains RTL text alignment while the image remains on the left and text on the right.
+- Status: Implemented on feature branch for review. Automated checks and visual review are pending. Not merged, not deployed, not owner-accepted.
