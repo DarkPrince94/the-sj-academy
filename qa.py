@@ -164,14 +164,12 @@ with sync_playwright() as p:
         pg.click('#enq button');e1=pg.evaluate("[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length")
         pg.evaluate("window.__submitCount=0;document.getElementById('enq').addEventListener('submit',()=>window.__submitCount++,true)")
         pg.fill('#f1','Test name');pg.fill('#f2','03122833429');pg.select_option('#f3',index=1);pg.fill('#f4','Hello')
-        with pg.expect_popup(timeout=5000) as popup_info:
+        pg.route("https://wa.me/**",lambda route:route.abort())
+        with pg.expect_request(lambda request:request.url.startswith('https://wa.me/'),timeout=10000) as request_info:
             pg.click('#enq button')
-        popup=popup_info.value
-        popup.wait_for_url('https://wa.me/**',wait_until='commit',timeout=10000)
-        opened_url=popup.url
+        opened_url=request_info.value.url
         r=pg.evaluate("()=>({st:document.querySelector('#enq [role=status]').textContent,v:document.getElementById('f4').value,fs:parseFloat(getComputedStyle(document.querySelector('#enq label')).fontSize),dir:getComputedStyle(document.querySelector('#enq label')).direction,ta:getComputedStyle(document.querySelector('#enq label')).textAlign,ic:document.querySelector('.row .ic').getBoundingClientRect().left>document.querySelector('.row h3').getBoundingClientRect().left,values:[...document.querySelectorAll('#enq [data-req]')].map(x=>({id:x.id,value:x.value,invalid:x.getAttribute('aria-invalid'),error:x.parentElement.querySelector('.er').textContent})),errorsAfter:[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length,submitCount:window.__submitCount,wa:document.getElementById('enq').dataset.wa,lang:document.getElementById('enq').dataset.lang})")
         r['url']=opened_url
-        popup.close()
         try:
             from urllib.parse import urlparse,parse_qs
             msg=parse_qs(urlparse(r['url']).query).get('text',[''])[0]
