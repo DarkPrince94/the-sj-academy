@@ -494,3 +494,15 @@ Added `.github/workflows/pages.yml` to build from source on pushes to `main` and
 Verification performed in this environment: Python syntax check and clean build passed; generated GitHub Pages output passed custom checks for all 12 language pages, asset/page URL prefixes, canonical URL, sitemap and robots sitemap. The original Playwright QA suite could not be rerun here because the Chromium browser executable is not installed. No GitHub deployment or live URL has yet been tested.
 
 Status: compatibility change prepared and locally checked; GitHub upload, Actions run, live-site testing, independent verification and owner acceptance remain outstanding.
+
+17. Header navigation visibility defect — 15 December 2026
+
+Owner report: navigation/menu missing on both desktop and mobile.
+
+Root cause identified from source CSS: the sticky header used `backdrop-filter: blur(12px)`. A backdrop filter establishes a containing block for fixed-position descendants. The mobile navigation panel was positioned with `inset: 4.6rem 0 0`, so its available height was calculated against the short header rather than the viewport; the opened panel could collapse to zero height. The previous automated QA only exercised menu state changes and navigation; it did not assert that the opened panel occupied a visible viewport area. The desktop check also did not assert that all six links had visible dimensions.
+
+Implemented on feature branch `fix/header-menu-visibility` (reported): removed the containing-block backdrop filter from the sticky header; made the mobile panel explicitly viewport-sized, layered above page content, and vertically scrollable; strengthened Playwright checks for six visible desktop links, visible tablet/mobile menu button, and a full-height opened mobile panel before checking Escape and link navigation.
+
+Changed files: `src/css/style.css`, `qa.py`. No content, brand, approved page layout or deployment configuration changed.
+
+Status: Implemented (reported) on feature branch; pull request #2 opened. Automated checks have not yet run for this branch; no successful new QA evidence, merge, deployment, independent live verification or owner acceptance is claimed. Deployment remains on hold pending passing checks and explicit owner approval.
