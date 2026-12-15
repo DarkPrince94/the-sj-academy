@@ -111,7 +111,7 @@ def contact(l):
 HP='header-' if os.environ.get('HEADER_LOGO','lockup')=='lockup' else ''
 def mark_english_runs(markup):
     # Wrap Latin-script text nodes only; leave Urdu, markup and attributes untouched.
-    words=re.compile(r"(?<![A-Za-z])([A-Za-z][A-Za-z0-9]*(?:[ \u00a0&’'.,:/+()\\-–—]+[A-Za-z0-9]+)*)")
+    words=re.compile(r"(?<![A-Za-z])([A-Za-z][A-Za-z0-9]*(?:[ \u00a0&’'.,:/+()@\\-–—]+[A-Za-z0-9]+)*)")
     return re.sub(r'>([^<>]+)<',lambda m:'>'+words.sub(lambda x:f'<bdi class="en-run" lang="en" dir="ltr">{x[1]}</bdi>',m[1])+'<',markup)
 
 def layout(l,slug,body):
