@@ -175,6 +175,7 @@ CSS=CSS.replace('url(/assets/',f'url({BASE_PATH}/assets/')
 open(f'{OUT}/assets/css/style.css','w').write(CSS);open(f'{OUT}/assets/js/site.js','w').write(JS);open(f'{OUT}/assets/js/theme.js','w').write(TH)
 from fontTools.ttLib import TTFont
 tf=TTFont(S+'/assets/fonts/AASameerQamri-Regular.ttf');shutil.copy(S+'/assets/fonts/AASameerQamri-Regular.ttf',f'{OUT}/assets/fonts/aa-sameer-qamri.ttf');tf.flavor='woff2';tf.save(f'{OUT}/assets/fonts/aa-sameer-qamri.woff2')
+shutil.copy(S+'/assets/fonts/Gulzar-Regular.ttf',f'{OUT}/assets/fonts/gulzar-regular.ttf')
 shutil.copy(S+'/assets/fonts/anton.woff2',f'{OUT}/assets/fonts/anton.woff2');shutil.copy(S+'/assets/fonts/inter.woff2',f'{OUT}/assets/fonts/inter.woff2')
 from PIL import ImageOps
 for f in os.listdir(S+'/assets/img'):
