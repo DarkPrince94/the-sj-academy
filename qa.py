@@ -167,6 +167,7 @@ with sync_playwright() as p:
         with pg.expect_popup(timeout=5000) as popup_info:
             pg.click('#enq button')
         popup=popup_info.value
+        popup.wait_for_url('https://wa.me/**',wait_until='commit',timeout=10000)
         opened_url=popup.url
         r=pg.evaluate("()=>({st:document.querySelector('#enq [role=status]').textContent,v:document.getElementById('f4').value,fs:parseFloat(getComputedStyle(document.querySelector('#enq label')).fontSize),dir:getComputedStyle(document.querySelector('#enq label')).direction,ta:getComputedStyle(document.querySelector('#enq label')).textAlign,ic:document.querySelector('.row .ic').getBoundingClientRect().left>document.querySelector('.row h3').getBoundingClientRect().left,values:[...document.querySelectorAll('#enq [data-req]')].map(x=>({id:x.id,value:x.value,invalid:x.getAttribute('aria-invalid'),error:x.parentElement.querySelector('.er').textContent})),errorsAfter:[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length,submitCount:window.__submitCount,wa:document.getElementById('enq').dataset.wa,lang:document.getElementById('enq').dataset.lang})")
         r['url']=opened_url
