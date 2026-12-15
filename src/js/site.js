@@ -16,7 +16,7 @@ if(f){const st=f.querySelector('[role=status]'),M=f.dataset;
 f.addEventListener('submit',e=>{
 e.preventDefault();let bad=0;
 f.querySelectorAll('[data-req]').forEach(i=>{
-const v=i.value.trim(),ok=i.type==='tel'?v.replace(/\\D/g,'').length>=10:!!v;
+const v=i.value.trim(),ok=i.type==='tel'?v.replace(/\D/g,'').length>=10:!!v;
 i.setAttribute('aria-invalid',String(!ok));
 i.parentElement.querySelector('.er').textContent=ok?'':(i.type==='tel'?M.ep:M.er);
 if(!ok)bad++;
@@ -30,7 +30,7 @@ field('f1')+': '+String(data.get('name')||'').trim(),
 field('f2')+': '+String(data.get('phone')||'').trim(),
 field('f3')+': '+String(data.get('programme')||'').trim(),
 field('f4')+': '+String(data.get('message')||'').trim()
-].join('\\n');
+].join('\n');
 const url='https://wa.me/'+M.wa+'?text='+encodeURIComponent(message);
 st.textContent=M.ready;
 try{const popup=window.open(url,'_blank');if(popup)popup.opener=null;else window.location.href=url}
