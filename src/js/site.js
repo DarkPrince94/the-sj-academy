@@ -2,10 +2,12 @@
 try{localStorage.setItem('sj-lang',h.lang)}catch(e){}
 d.querySelectorAll('.lg a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('sj-lang',a.lang)}catch(e){}}));
 const b=d.querySelector('.mt'),n=d.getElementById('nav');
+if(b&&n){
 const cl=()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')};
-if(b){b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});
+b.addEventListener('click',()=>{const o=!n.classList.contains('open');n.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
 n.addEventListener('click',e=>{if(e.target.closest('a'))cl()});
-d.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){cl();b.focus()}})}
+d.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){cl();b.focus()}});
+}
 d.querySelectorAll('[data-th]').forEach(x=>x.addEventListener('click',()=>SJ.set(x.dataset.th)));
 const R=d.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});R.forEach(x=>o.observe(x));setTimeout(()=>R.forEach(x=>x.classList.add('in')),3000)}else R.forEach(x=>x.classList.add('in'));
