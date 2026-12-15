@@ -118,8 +118,19 @@ with sync_playwright() as p:
     ctx=br.new_context(viewport={'width':1440,'height':900});pg=ctx.new_page()
     for l in('en','ur'):
         pg.goto(B+path(l,''));pg.wait_for_timeout(8000);ok(f'{l} home: scrolling programme strip has visible text mid-animation',pg.evaluate("[...document.querySelectorAll('.mt2 span')].some(s=>{const r=s.getBoundingClientRect();return r.right>0&&r.left<innerWidth&&r.width>20})"))
-    ctx.close();ctx=br.new_context(**DEV['mobile']);pg=ctx.new_page();pg.goto(B+'/en/');pg.click('.mt');o1=pg.evaluate("document.getElementById('nav').classList.contains('open')");pg.keyboard.press('Escape');o2=pg.evaluate("document.getElementById('nav').classList.contains('open')")
-    pg.click('.mt');pg.click('nav a[href="/en/about/"]');pg.wait_for_url('**/en/about/');ok('mobile menu: opens, Escape closes, link navigates and menu is closed afterwards',o1 and not o2 and not pg.evaluate("document.getElementById('nav').classList.contains('open')"))
+    ctx.close()
+    for dev,opt in DEV.items():
+        ctx=br.new_context(**opt);pg=ctx.new_page();pg.goto(B+'/en/')
+        if dev=='desktop':
+            ok('desktop navigation visible and hamburger hidden',pg.evaluate("getComputedStyle(document.getElementById('nav')).display!=='none'&&getComputedStyle(document.querySelector('.mt')).display==='none'"))
+        else:
+            pg.click('.mt');o1=pg.evaluate("document.getElementById('nav').classList.contains('open')");pg.keyboard.press('Escape');o2=pg.evaluate("document.getElementById('nav').classList.contains('open')")
+            pg.click('.mt');pg.click('nav a[href="/en/about/"]');pg.wait_for_url('**/en/about/');ok(f'{dev} menu: opens, Escape closes, link navigates and menu closes afterwards',o1 and not o2 and not pg.evaluate("document.getElementById('nav').classList.contains('open')"))
+        if dev=='mobile':
+            pg.goto(B+'/ur/');r=pg.evaluate("()=>({runs:document.querySelectorAll('.en-run[lang=en][dir=ltr]').length,font:getComputedStyle(document.querySelector('.en-run')).fontFamily,h2:parseFloat(getComputedStyle(document.querySelector('h2')).fontSize),h3:parseFloat(getComputedStyle(document.querySelector('h3')).fontSize)})")
+            ok('Urdu mobile: embedded English isolated and rendered in Inter',r.runs>0&&r.font.includes('Inter'),r)
+            ok('mobile heading sizes increased (h2 ≥ 40px, h3 ≥ 25px)',r.h2>=40&&r.h3>=25,r)
+        ctx.close()
     for l in('en','ur'):
         pg.goto(B+path(l,'about'));d=pg.evaluate("()=>{const i=document.querySelector('main img'),r=i.getBoundingClientRect();return {s:i.src,a:i.alt,r:r.width/r.height,w:r.width}}");ok(f'mobile {l} About: founder.jpeg shown, alt names M. Bilal, ratio 3:4',d['s'].endswith('/founder.jpeg') and ('Bilal' in d['a'] or 'بلال' in d['a']) and .72<d['r']<.78,d)
     ctx.close()
