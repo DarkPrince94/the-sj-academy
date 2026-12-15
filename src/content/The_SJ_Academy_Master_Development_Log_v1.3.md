@@ -1,8 +1,8 @@
 # The SJ Academy — Master Development Log
 
-**Document version:** 1.4 (final closeout revision)  
-**Last updated:** 15 December 2026 (PKT)  
-**Project stage:** Complete — deployed, automated-tested, owner-verified and accepted  
+**Document version:** 1.5 (final release and contact corrections)  
+**Last updated:** 16 December 2026 (PKT)  
+**Project stage:** Complete — deployed, automated-tested, owner-verified and accepted; post-release contact corrections recorded  
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
 **Implementation:** Completed; repository is the source of truth.  
