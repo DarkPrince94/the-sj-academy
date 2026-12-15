@@ -1,26 +1,27 @@
 # The SJ Academy — Master Development Log
 
-**Document version:** 1.2  
-**Last updated:** 14 December 2026 (PKT)  
-**Project stage:** Planning and bilingual content approval  
+**Document version:** 1.4 (final closeout revision)  
+**Last updated:** 15 December 2026 (PKT)  
+**Project stage:** Complete — deployed, automated-tested, owner-verified and accepted  
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
-**Intended implementation owner:** Claude (only when explicitly authorised)
+**Implementation:** Completed; repository is the source of truth.  
+**Source filename:** Retained as `The_SJ_Academy_Master_Development_Log_v1.3.md` because the build and QA scripts read this exact path; the document's internal version is 1.4.
 
-> This is the authoritative working record established from the available SJ Academy project conversation context on 14 December 2026. It records approved content and decisions, separates approval from implementation, and must be maintained as the project proceeds. No website coding or testing is claimed to have started.
+> This is the authoritative project record. It preserves the original planning and approval history and adds a dated final closeout based on the repository, GitHub Actions evidence and the owner's live-site confirmation. Historical status statements remain in their original dated entries; section 18 is the current status authority.
 
 ## 1. Governance and evidence rules
 
 - User is the final decision-maker and acceptance authority.
 - ChatGPT is project director, researcher, content owner, reviewer and documentation maintainer.
 - Claude is the intended code implementation owner after explicit authorisation.
-- One implementation owner at a time. Do not change code, create Claude prompts or initiate implementation without the user's explicit instruction.
-- Current phase is planning/content approval. Coding, browser QA and deployment have not started.
+- One implementation owner at a time. Implementation is complete; any future maintenance or new feature work requires the user's explicit instruction.
+- Current phase: completed and accepted release. The planning and approval constraints below are retained as project history.
 - Preserve history. Do not silently overwrite decisions or approved copy.
 - Status vocabulary: **Proposed**, **Approved**, **Implemented (reported)**, **Tested (reported)**, **Independently verified**, **Accepted**, **Closed**, **Deferred**, **Blocked**, **Not started**.
 - A user-approved content item is not proof of implementation or browser verification.
 - Never invent fees, staff numbers, qualifications, results, testimonials, student counts, facilities, accreditations, schedules, email addresses or services.
-- Do not send ZIP updates until planning is complete.
+- The original no-ZIP-during-planning constraint is historical; no new ZIP handover is required for this closeout.
 
 ## 2. Project identity and approved sitemap
 
@@ -62,7 +63,7 @@ The Contact page was completed before About at the user's request; this did not 
 - Opening hours: Monday–Friday, 3:00 PM–9:00 PM; Saturday–Sunday closed.
 - Latest corrected address (use exactly; supersedes earlier address wording): **House F 199 A, Bihar Colony, Near Yadgar Fish, behind Bilal Autos, Jamshed Road 3, Karachi.**
 - Urdu address: **مکان نمبر F 199 A، بہار کالونی، یادگار فش کے قریب، بلال آٹوز کے پیچھے، جمشید روڈ نمبر 3، کراچی۔**
-- No public email address has been supplied. Do not invent one; keep any backend email destination configurable.
+- Public email: `thesjacademy@gmail.com` (confirmed on the live English and Urdu Contact pages and footer on 15 December 2026).
 - A dynamic Google Maps embed URL was supplied earlier in project history. Preserve the exact original URL when implementing; retrieve it from the original project source/context rather than guessing.
 
 ## 4. Brand, visual direction and interaction decisions
@@ -361,7 +362,7 @@ No measured keyword volumes were supplied. These are approved target phrases/sem
 - Add appropriate `EducationalOrganization` or `LocalBusiness` structured data only for facts that are verified and visible on the page. Do not invent ratings, price, opening exceptions, email, social profiles beyond supplied links, or credentials. Use exact address, phone and hours consistently.
 - Add Open Graph/social sharing metadata where useful, favicons, 404 handling and sitemap. Validate structured data and canonical/hreflang consistency after implementation.
 - Internal-link plan: Home → Academics, Skills & Training, Admissions; About → Academics and Skills & Training; Academics → Admissions; Skills & Training → Admissions; Admissions → Contact; every page → Contact.
-- SEO requirements are specified and metadata approved; implementation and validation remain Not started.
+- SEO requirements and metadata are implemented in the generated bilingual site. Automated build/SEO checks passed in the final GitHub Actions QA run; see §18. This does not constitute a search-ranking guarantee.
 
 ### 8.5 Local SEO boundaries
 
@@ -370,7 +371,7 @@ No measured keyword volumes were supplied. These are approved target phrases/sem
 - No public email address is approved. Do not invent one.
 - Use only the supplied phone, hours, address and social links. No fabricated testimonials, reviews, student counts or service claims.
 
-## 9. Development and acceptance gates
+## 9. Development and acceptance gates (original plan; completion recorded in §18)
 
 After planning is complete:
 1. Prepare and review final handover package.
@@ -391,7 +392,7 @@ After planning is complete:
 - Recorded Contact Urdu layout refinements: larger right-aligned form labels; phone/clock/map-pin icons positioned on the right of the Urdu text rows.
 - This document is a new v1.0 baseline, not an update to a verified pre-existing SJ Academy log.
 
-## 11. Verification, source limitations and unresolved items
+## 11. Verification, source limitations and unresolved items (initial audit snapshot; superseded by §18)
 
 ### Confirmed from current project records
 
@@ -400,17 +401,16 @@ After planning is complete:
 - All 12 SEO title/meta-description entries and bilingual URL decisions were approved later than the old v1.1/v1.2 documents. They are now recorded in this v1.2 update.
 - Social links confirmed: Instagram `https://www.instagram.com/thesjacademy/`; Facebook `https://www.facebook.com/p/The-SJ-Academy-61592103922502/`.
 - Final image placement recorded 14 December 2026: Home `home.jpg`; About `founder.jpeg` (this supersedes the earlier `founder.jpg` instruction and replaces the logo placeholder); Academics `academics.jpg` and `academics1.jpg`; Skills & Training `skills-training.jpg` and `skills-training1.jpg`; Admissions `admissions.jpg`; Contact has no photo and uses the embedded Google Map plus contact details.
-- The exact Google Maps iframe `src` is not present in the accessible saved documents or retrievable project context used for this update. It remains **Blocked — exact source URL required**. Do not substitute a generic Maps link or invent/reconstruct an embed URL.
+- The exact Google Maps iframe source was a gap in the 14 December planning audit. It was subsequently supplied by the owner and incorporated into the Contact pages. The final automated QA checked the Maps link target, but did not render or independently validate the live map embed; see §18.
 - The actual six stock-photo files are expected to be supplied by the user to Claude; the image filenames above are the approved website asset filenames. Preserve source/creator/licence notes. Do not represent stock people or locations as Academy students, staff or facilities.
-- The four inspected logo files have unresolved transparency/contrast concerns; the dark-background variant (white lettering with burnt-orange accents) is not confirmed as produced. Do not claim transparent exports or a final dark variant are verified.
-- AA Sameer Qamri is the approved primary Urdu font. Actual package/licence inspection and browser rendering remain to be verified. Gulzar is optional decorative use only; Curia is a candidate, not selected/licensed.
+- The logo transparency and dark-edition variants were subsequently generated and checked by the automated QA; see the historical QA report and final QA addendum in §18.
+- AA Sameer Qamri is the approved primary Urdu font. The owner approved its use on 15 December 2026 and the final automated QA confirmed it loaded on Urdu pages at desktop, tablet and mobile breakpoints. This does not substitute for a legal review of a missing licence document; no licence text was supplied. Gulzar remains optional; Curia was not selected.
 
 ### Explicit limits of this audit
 
 - The complete original first-chat transcript/archive is not available for line-by-line comparison. This update reconciles the accessible project records, saved documents and retrieved conversation context; it does **not** certify that no decision from any inaccessible earlier message has been omitted.
-- Exact verbatim copy for the dedicated About, Academics and Skills & Training pages is not reproduced in v1.1 and was not recoverable from the accessible saved-file search. The pages are marked Approved, but their final approved copy must be preserved from the original approved page drafts before Claude is asked to implement those pages. Claude must not recreate or rewrite that copy from summaries.
-- Exact Google Maps iframe `src` remains unavailable; this is a blocker for embedding the intended map.
-- No coding, browser rendering, implementation test, deployment or independent live-site verification has started.
+- The exact approved English and Urdu copy for About, Academics and Skills & Training is preserved in `src/content/SJ_Academy_About_Academics_Skills_Training_Final_Copy.md` and is used by the build. This resolves the earlier source gap.
+- The statements above about absent implementation, map URL, logo variants and dedicated-page copy are historical snapshots from the 14 December planning audit. They are superseded by the implementation, QA, deployment and acceptance records in §18.
 
 ### Status vocabulary
 
@@ -508,12 +508,118 @@ Changed files: `src/css/style.css`, `qa.py`. No content, brand, approved page la
 Status: Implemented (reported) on feature branch; pull request #2 opened. Automated checks have not yet run for this branch; no successful new QA evidence, merge, deployment, independent live verification or owner acceptance is claimed. Deployment remains on hold pending passing checks and explicit owner approval.
 
 
-## Change record — 15 December 2026
+## 18. Final implementation, release, verification and acceptance — 15 December 2026 (PKT)
 
-### Contact email and WhatsApp enquiry form (review pending)
+### 18.1 Delivered website
 
-- Added the public contact email **thesjacademy@gmail.com** to the English and Urdu Contact pages, with a working `mailto:` link.
-- Added the same email address to the shared site footer and the organisation's structured metadata.
-- Added a language-appropriate email label and envelope icon to the Contact details section.
-- The free WhatsApp enquiry hand-off is being reviewed in pull request #4. It opens a prefilled message to the Academy's existing WhatsApp number; visitors must press Send themselves.
-- Automated checks and manual device verification are pending. These changes are not approved for publication, merged, or deployed. Explicit owner approval remains required before merge/deployment.
+**Status: COMPLETE — implemented, built, deployed, automated-tested, owner-verified and accepted.**
+
+- Public site: https://darkprince94.github.io/the-sj-academy/
+- Repository: https://github.com/DarkPrince94/the-sj-academy
+- Production platform: GitHub Pages; project base path: `/the-sj-academy/`.
+- Scope delivered: six pages in English and Urdu (12 language-specific pages): Home, About, Academics, Skills & Training, Admissions and Contact.
+- Approved sitemap order, bilingual copy, Urdu RTL presentation, visual identity, light/dark themes, Karachi-time automatic theme schedule, persistent manual theme choice, language switching, imagery, founder photograph, social links, phone/WhatsApp contact, public email and Google Maps embed are represented in the implementation.
+- The tagline-free header logo lockup was explicitly confirmed by the owner as the approved header variant. Full logo remains in the footer and other designated contexts.
+- The owner confirmed in the project conversation: “yes it works great” in response to the live menu verification, and then declared the website complete. This is the final owner acceptance record.
+
+### 18.2 Repository and release history
+
+| Item | Verified record |
+|---|---|
+| Repository | `DarkPrince94/the-sj-academy`, default branch `main` |
+| PR #1 | [Fix navigation, Urdu English typography and mobile headings](https://github.com/DarkPrince94/the-sj-academy/pull/1) — merged 15 Dec 2026 |
+| PR #1 merge commit | `1e591be0af0bff1442f551478383a3fa93a68a99e91ec336c3c40935133d6314` |
+| PR #2 | [Fix header menu visibility on desktop and mobile](https://github.com/DarkPrince94/the-sj-academy/pull/2) — merged 15 Dec 2026 |
+| PR #2 merge commit | `858834d2cc2df8bb877bb940612b22dfd30ad834046b4f2af616f04341862df1` |
+| PR #4 | [Send bilingual contact enquiries to WhatsApp](https://github.com/DarkPrince94/the-sj-academy/pull/4) — merged 15 Dec 2026 |
+| PR #4 merge commit / current live source | `dbb1c6cfc3eaf316442b1fe7aa8df1520898a45a5365196034458cbef5fa3bdc` |
+| Deployment workflow | [Run #5 — successful](https://github.com/DarkPrince94/the-sj-academy/actions/runs/49587217528) |
+| Final responsive/content QA | [Run #10 — successful](https://github.com/DarkPrince94/the-sj-academy/actions/runs/49587217666) |
+| QA evidence artifact | `sj-academy-qa-evidence`, artifact ID `16903380924`; generated by final QA run and retained by GitHub Actions subject to GitHub's artifact retention period. |
+
+### 18.3 Final automated QA evidence
+
+The final QA workflow ran against merge commit `858834d...` on GitHub Actions (Ubuntu, Python 3.11, Playwright with Chromium headless shell).
+
+**Result: 72 passed, 0 failed.** The workflow completed successfully. The log confirms the bilingual site build succeeded, responsive/content QA succeeded, and the QA report/screenshots artifact uploaded successfully.
+
+The final QA suite covers:
+- All 12 language pages, language and direction attributes, one H1, canonical/hreflang, approved SEO title/description, required images and alt text, structured data, Open Graph, favicon and internal links.
+- Sitemap, robots.txt, root language links and 404 handling.
+- Light and dark themes at desktop, tablet and mobile sizes; horizontal overflow, broken images, console errors and failed requests.
+- AA Sameer Qamri loading on Urdu pages at each tested viewport class.
+- Language switching to the equivalent page; theme persistence and automatic Karachi-time schedule.
+- Contact form validation and truthful inactive-form messaging; Urdu contact alignment and admissions numbering.
+- Contact/social link targets, keyboard skip link/focus visibility and reduced-motion behaviour.
+- Desktop navigation: all six links have visible dimensions and the hamburger is hidden.
+- Tablet and mobile navigation: menu button is visible; opened panel is visible and occupies the expected viewport area; Escape closes it; a link navigates and the menu closes.
+
+The repository's committed `QA-REPORT.md` is an earlier 68-pass report from before PR #2. The final 72-pass result and fresh evidence are recorded by workflow run #10 and its artifact. Do not mistake the older tracked report for the final run; the documentation update accompanying this closeout reconciles it.
+
+### 18.4 Menu defect — closed
+
+The desktop/mobile navigation visibility defect was traced to `backdrop-filter` on the sticky header creating a containing block for the fixed mobile panel. PR #2 removed that cause, gave the panel explicit viewport sizing/stacking/scroll behaviour, and strengthened browser assertions. The automated assertions passed in final QA, and the owner then tested the live site and confirmed the menu works. **Status: Closed and owner-verified.**
+
+### 18.5 Explicitly deferred or limited items — not blockers to accepted launch
+
+These items must remain transparent in any future maintenance discussion; they are not represented as completed:
+
+1. **WhatsApp enquiry hand-off:** The English and Urdu contact forms are implemented as a WhatsApp hand-off. The visitor completes all four required fields (name, phone number, programme of interest and message); the site opens WhatsApp with a prefilled message addressed to `+92 312 283 3429`, and the visitor reviews it and presses Send. The website does not transmit or store the enquiry and has no backend, paid service or WhatsApp Business API. Actual app launch and message delivery still require a manual device test with WhatsApp installed; automated QA verifies the generated hand-off URL/message, not delivery.
+2. **External service hand-off:** The final automated run checked the exact Maps, telephone, WhatsApp, Instagram and Facebook link targets; it did not independently test every external service hand-off or the rendered map iframe.
+3. **Browser/accessibility breadth:** Safari, Firefox, physical-device testing beyond the owner's menu check, screen-reader testing and Lighthouse/Core Web Vitals/CLS measurement were not performed as part of the recorded automated release QA.
+4. **Urdu glyph visual review:** Automated checks confirmed Qamri loaded and screenshots were captured, but automated QA did not exhaustively detect every possible clipped dot/diacritic across every glyph and device.
+5. **Font licence paperwork:** Owner approved use of AA Sameer Qamri; no separate licence document was available in the repository. Preserve the font source and approval record; do not claim a licence file is archived.
+6. **Google Business Profile:** Creation/claiming/management remains deferred by the owner; no profile action is authorised or recorded.
+7. **Search performance:** SEO implementation and technical checks do not guarantee indexing, ranking, traffic or business outcomes. No ranking or analytics performance claim is made.
+
+The above are optional follow-up/operational items, not open website-build defects. Do not reopen the completed project unless the owner requests a specific follow-up.
+
+### 18.6 Final status register
+
+| Area | Final status |
+|---|---|
+| Approved bilingual content and six-page sitemap | Approved and implemented |
+| English/Urdu pages and RTL behaviour | Implemented; automated-tested |
+| Brand, logo variants, founder photo and approved images | Implemented; automated-tested |
+| Light/dark themes and language preference | Implemented; automated-tested |
+| SEO metadata, canonical/hreflang, sitemap and robots | Implemented; automated-tested |
+| Responsive layout and navigation | Implemented; automated-tested |
+| Header menu visibility defect | Fixed; automated-tested; owner-verified; closed |
+| GitHub Pages deployment | Successful |
+| Live-site owner acceptance | Confirmed |
+| Bilingual WhatsApp enquiry hand-off | Implemented; automated-tested; visitor must press Send; real delivery not independently device-tested |
+| Cross-browser, screen-reader and Lighthouse testing | Not performed; optional follow-up |
+| Google Business Profile | Deferred by owner |
+| Website implementation project | **Complete and accepted** |
+
+### 18.7 Closeout governance
+
+- This §18 is the current source of truth where it conflicts with earlier planning snapshots or interim statuses. Earlier dated records are preserved as history, not silently erased.
+- The source filename remains `The_SJ_Academy_Master_Development_Log_v1.3.md` because build.py and qa.py consume that exact path. The document's internal revision is 1.4; a future path rename must update those references in the same reviewed change.
+- No new feature work, external account setup, form activation, Google Business Profile work or deployment is implied by this documentation closeout.
+- Any future change requires a new, specifically scoped owner instruction and a fresh dated log entry.
+
+
+## 18.8 Contact improvements — 15 December 2026 (PKT)
+
+**Status: Implemented, merged, deployed and automated-tested. Owner subsequently confirmed the live email details were visible and working.**
+
+PR #4 — [feat: send bilingual contact enquiries to WhatsApp](https://github.com/DarkPrince94/the-sj-academy/pull/4) — was merged into `main` on 15 December 2026. Its merge commit `dbb1c6cfc3eaf316442b1fe7aa8df1520898a45a5365196034458cbef5fa3bdc` is the current live source.
+
+Delivered corrections and behaviour:
+- Replaced the inactive English and Urdu Contact forms with a WhatsApp hand-off. All four fields are required: name, phone number, programme of interest and message.
+- The form opens WhatsApp addressed to the Academy's exact number `+92 312 283 3429` (displayed locally as `0312 283 3429`) with the enquiry details prefilled. The visitor reviews the message and presses Send; the website itself does not send or store submissions.
+- Added clear English and Urdu instructions explaining the WhatsApp hand-off and what the visitor must do.
+- Added the confirmed public email `thesjacademy@gmail.com` to the English and Urdu Contact details and site footer, with a working `mailto:` link.
+- Added the email icon/contact row and included the email in the organisation's structured data.
+- Corrected the Urdu email/contact ordering and preserved readable left-to-right presentation of the email address.
+- Corrected phone-number handling, form validation, message encoding and the WhatsApp navigation flow; the exact full Academy number is used in the generated hand-off.
+- No paid service, backend, WhatsApp Business API or AI service was introduced.
+
+Verification and release evidence:
+- QA workflow run #26 completed successfully: **74 passed, 0 failed**. Evidence artifact: `sj-academy-qa-evidence`, ID `16921940397`; [workflow run #26](https://github.com/DarkPrince94/the-sj-academy/actions/runs/49626483547).
+- GitHub Pages deployment workflow run #6 completed successfully from the merge commit: [deployment run #6](https://github.com/DarkPrince94/the-sj-academy/actions/runs/49626483522).
+- Owner manually confirmed that the email address was visible and working on the live English and Urdu pages.
+- Limitation retained: the automated run validates form fields and the generated WhatsApp hand-off/message, but does not prove that WhatsApp opens on every device or that a visitor presses Send and successfully delivers the message. No claim of backend submission or delivery is made.
+
+This entry supersedes the earlier §18.5 statement that the contact form was inactive. The WhatsApp hand-off is now live; its final Send action remains with the visitor.
