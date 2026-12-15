@@ -103,7 +103,7 @@ with sync_playwright() as p:
             pg.goto(B+path(l,s));o='ur' if l=='en' else 'en';pg.click(f'.lg a[hreflang="{o}"]');pg.wait_for_url(lambda u,e=path(o,s):u.endswith(e));sw.append(1)
     ok('language switch lands on equivalent page (12/12)',len(sw)==12)
     for l in('en','ur'):
-        pg.goto(B+path(l,'about'));ok(f'{l}: logo link→{path(l,'')}; active nav = About',pg.get_attribute('.hd .brand','href')==path(l,'') and pg.get_attribute('nav a[aria-current=page]','href')==path(l,'about'))
+        pg.goto(B+path(l,'about'));ok(f"{l}: logo link→{path(l, '')}; active nav = About",pg.get_attribute('.hd .brand','href')==path(l,'') and pg.get_attribute('nav a[aria-current=page]','href')==path(l,'about'))
     for th in('light','dark'):
         pg.evaluate(f"SJ.set('{th}')");a=pg.evaluate("[...document.querySelectorAll('.hd .brand img')].filter(i=>getComputedStyle(i).display!='none').map(i=>i.alt)");ok(f'logo link has accessible name ({th})',len(a)==1 and len(a[0])>3,a)
     pg.evaluate("SJ.set('auto')");pg.goto(B+'/en/');pg.click('[data-th=dark]');pg.goto(B+'/ur/contact/');t1=pg.evaluate("document.documentElement.dataset.theme");pg.close();pg=ctx.new_page();pg.goto(B+'/en/about/')
