@@ -25,3 +25,27 @@ Assumption: the instruction did not name the variant; the tagline-free header lo
 
 
 Owner confirmation — 15 Dec 2026: tagline-free header lockup is the approved variant; full logo remains in footer and elsewhere. No final site acceptance implied.
+
+
+---
+# Final release closeout — 15 Dec 2026
+
+- PR #2 merged: https://github.com/DarkPrince94/the-sj-academy/pull/2 (merge commit `858834d2cc2df8bb877bb940612b22dfd30ad834046b4f2af616f04341862df1`). The sticky-header backdrop-filter issue was removed; the mobile panel receives explicit viewport sizing and scrolling; Playwright now asserts actual desktop/mobile/tablet menu visibility.
+- Final QA workflow run #10: 72 passed, 0 failed. Evidence artifact: `sj-academy-qa-evidence`, ID `16903380924`. https://github.com/DarkPrince94/the-sj-academy/actions/runs/49587217666
+- Deployment workflow run #5 succeeded and published the merge commit to GitHub Pages: https://github.com/DarkPrince94/the-sj-academy/actions/runs/49587217528
+- Live website: https://darkprince94.github.io/the-sj-academy/
+- Owner checked the live menu and confirmed it works; owner then declared the website complete.
+- Project status: **complete and accepted**.
+- Explicit non-blocking limitations: enquiry form remains inactive until an owner-approved destination is configured; Safari/Firefox, screen-reader and Lighthouse/Core Web Vitals testing were not performed; external service hand-off and live map rendering were not independently exercised; Google Business Profile work remains deferred.
+
+
+---
+# Contact release corrections — 15 Dec 2026
+Status: Implemented, merged and deployed. QA workflow run #26: 74 passed, 0 failed. Deployment workflow run #6 succeeded.
+- PR #4: https://github.com/DarkPrince94/the-sj-academy/pull/4; merge commit `dbb1c6cfc3eaf316442b1fe7aa8df1520898a45a5365196034458cbef5fa3bdc`.
+- English and Urdu Contact forms now validate all four required fields and open WhatsApp with a prefilled enquiry addressed to `+92 312 283 3429`; the visitor reviews and presses Send.
+- The website does not transmit or store submissions; no backend, paid service or WhatsApp Business API is used. Actual WhatsApp delivery remains dependent on the visitor's device and action.
+- Added `thesjacademy@gmail.com` to both Contact pages and the footer, with mailto links; added the email icon/contact row and structured-data email.
+- Corrected Urdu email ordering/direction, exact phone-number handling, form validation, message encoding and WhatsApp navigation.
+- QA artifact: `sj-academy-qa-evidence`, ID `16921940397`; [QA run #26](https://github.com/DarkPrince94/the-sj-academy/actions/runs/49626483547). [Deployment run #6](https://github.com/DarkPrince94/the-sj-academy/actions/runs/49626483522).
+- Owner manually confirmed the email is visible and working on the live English and Urdu pages.
