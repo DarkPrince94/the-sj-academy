@@ -128,8 +128,8 @@ with sync_playwright() as p:
             pg.click('.mt');pg.click('nav a[href="/en/about/"]');pg.wait_for_url('**/en/about/');ok(f'{dev} menu: opens, Escape closes, link navigates and menu closes afterwards',o1 and not o2 and not pg.evaluate("document.getElementById('nav').classList.contains('open')"))
         if dev=='mobile':
             pg.goto(B+'/ur/');r=pg.evaluate("()=>({runs:document.querySelectorAll('.en-run[lang=en][dir=ltr]').length,font:getComputedStyle(document.querySelector('.en-run')).fontFamily,h2:parseFloat(getComputedStyle(document.querySelector('h2')).fontSize),h3:parseFloat(getComputedStyle(document.querySelector('h3')).fontSize)})")
-            ok('Urdu mobile: embedded English isolated and rendered in Inter',r.runs > 0 and 'Inter' in r.font,r)
-            ok('mobile heading sizes increased (h2 ≥ 40px, h3 ≥ 25px)',r.h2>=40 and r.h3>=25,r)
+            ok('Urdu mobile: embedded English isolated and rendered in Inter',r['runs'] > 0 and 'Inter' in r['font'],r)
+            ok('mobile heading sizes increased (h2 ≥ 40px, h3 ≥ 25px)',r['h2']>=40 and r['h3']>=25,r)
         ctx.close()
     for l in('en','ur'):
         pg.goto(B+path(l,'about'));d=pg.evaluate("()=>{const i=document.querySelector('main img'),r=i.getBoundingClientRect();return {s:i.src,a:i.alt,r:r.width/r.height,w:r.width}}");ok(f'mobile {l} About: founder.jpeg shown, alt names M. Bilal, ratio 3:4',d['s'].endswith('/founder.jpeg') and ('Bilal' in d['a'] or 'بلال' in d['a']) and .72<d['r']<.78,d)
