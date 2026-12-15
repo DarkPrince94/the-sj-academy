@@ -160,11 +160,17 @@ with sync_playwright() as p:
     ctx.close()
     ctx=br.new_context(viewport={'width':1440,'height':900});pg=ctx.new_page()
     for l in('en','ur'):
-        pg.goto(B+path(l,'contact'));pg.evaluate("window.__opened=[];window.open=(url)=>{window.__opened.push(url);return {opener:null}}")
+        pg.goto(B+path(l,'contact'))
         pg.click('#enq button');e1=pg.evaluate("[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length")
         pg.evaluate("window.__submitCount=0;document.getElementById('enq').addEventListener('submit',()=>window.__submitCount++,true)")
-        pg.fill('#f1','Test name');pg.fill('#f2','03122833429');pg.select_option('#f3',index=1);pg.fill('#f4','Hello');pg.click('#enq button')
-        r=pg.evaluate("()=>({st:document.querySelector('#enq [role=status]').textContent,v:document.getElementById('f4').value,url:window.__opened[0]||'',fs:parseFloat(getComputedStyle(document.querySelector('#enq label')).fontSize),dir:getComputedStyle(document.querySelector('#enq label')).direction,ta:getComputedStyle(document.querySelector('#enq label')).textAlign,ic:document.querySelector('.row .ic').getBoundingClientRect().left>document.querySelector('.row h3').getBoundingClientRect().left,values:[...document.querySelectorAll('#enq [data-req]')].map(x=>({id:x.id,value:x.value,invalid:x.getAttribute('aria-invalid'),error:x.parentElement.querySelector('.er').textContent})),errorsAfter:[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length,submitCount:window.__submitCount,wa:document.getElementById('enq').dataset.wa,lang:document.getElementById('enq').dataset.lang})")
+        pg.fill('#f1','Test name');pg.fill('#f2','03122833429');pg.select_option('#f3',index=1);pg.fill('#f4','Hello')
+        with pg.expect_popup(timeout=5000) as popup_info:
+            pg.click('#enq button')
+        popup=popup_info.value
+        opened_url=popup.url
+        r=pg.evaluate("()=>({st:document.querySelector('#enq [role=status]').textContent,v:document.getElementById('f4').value,fs:parseFloat(getComputedStyle(document.querySelector('#enq label')).fontSize),dir:getComputedStyle(document.querySelector('#enq label')).direction,ta:getComputedStyle(document.querySelector('#enq label')).textAlign,ic:document.querySelector('.row .ic').getBoundingClientRect().left>document.querySelector('.row h3').getBoundingClientRect().left,values:[...document.querySelectorAll('#enq [data-req]')].map(x=>({id:x.id,value:x.value,invalid:x.getAttribute('aria-invalid'),error:x.parentElement.querySelector('.er').textContent})),errorsAfter:[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length,submitCount:window.__submitCount,wa:document.getElementById('enq').dataset.wa,lang:document.getElementById('enq').dataset.lang})")
+        r['url']=opened_url
+        popup.close()
         try:
             from urllib.parse import urlparse,parse_qs
             msg=parse_qs(urlparse(r['url']).query).get('text',[''])[0]
