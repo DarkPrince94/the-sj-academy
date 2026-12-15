@@ -84,7 +84,7 @@ Result: 68 passed, 0 failed.
 - Safari/Firefox and real phones or tablets; screen-reader testing; Lighthouse/CLS measurement.
 - Reachability of external sites (maps, Instagram, Facebook) and real tel/WhatsApp hand-off: sandbox has no general internet, so only the link targets were checked. The Google Maps embed itself was not rendered.
 - Automatic detection of clipped Urdu dots/diacritics: only visual review of sample screenshots in qa-evidence/.
-- Form delivery: no destination configured, so nothing is sent (by design).
+- Historical limitation before PR #4: form delivery had no destination configured. This was superseded by the WhatsApp hand-off in PR #4; the website opens WhatsApp with a prefilled enquiry and the visitor must press Send.
 - Independent verification (the project is not independently verified or accepted).
 - Logo legibility is judged from measured pixel sizes and a visual look at sample screenshots only.
 
@@ -97,7 +97,7 @@ Result: 68 passed, 0 failed.
 - The bilingual build succeeded; Playwright responsive/content QA succeeded; the report and screenshots uploaded as artifact `sj-academy-qa-evidence` (ID `16903380924`).
 - Added assertions: all six desktop navigation links are visibly rendered and hamburger hidden; tablet and mobile menu buttons are visible; opened menu panel occupies a visible viewport area; Escape closes; link navigation succeeds and closes the menu.
 - Owner subsequently checked the live site and confirmed the menu works. The full website was then declared complete and accepted.
-- Limits remain: Safari/Firefox, full physical-device matrix, screen readers, Lighthouse/Core Web Vitals, exhaustive Urdu glyph clipping review, real external-service hand-off and rendered Google Maps embed were not covered by this workflow. Contact form delivery is not configured and is clearly presented as inactive.
+- Limits remain: Safari/Firefox, full physical-device matrix, screen readers, Lighthouse/Core Web Vitals, exhaustive Urdu glyph clipping review, real WhatsApp app launch/message delivery and rendered Google Maps embed were not covered by this workflow. The WhatsApp form is live as a hand-off; the visitor must review and press Send. The website does not directly transmit or store the enquiry.
 
 
 ## Latest contact-release QA addendum — 15 December 2026
