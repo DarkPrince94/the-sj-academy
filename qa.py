@@ -160,9 +160,17 @@ with sync_playwright() as p:
     ctx.close()
     ctx=br.new_context(viewport={'width':1440,'height':900});pg=ctx.new_page()
     for l in('en','ur'):
-        pg.goto(B+path(l,'contact'));pg.click('#enq button');e1=pg.evaluate("[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length");pg.fill('#f1','Test name');pg.fill('#f2','03122833429');pg.fill('#f4','Hello');pg.click('#enq button')
-        r=pg.evaluate("()=>({st:document.querySelector('#enq [role=status]').textContent,v:document.getElementById('f4').value,fs:parseFloat(getComputedStyle(document.querySelector('#enq label')).fontSize),dir:getComputedStyle(document.querySelector('#enq label')).direction,ta:getComputedStyle(document.querySelector('#enq label')).textAlign,ic:document.querySelector('.row .ic').getBoundingClientRect().left>document.querySelector('.row h3').getBoundingClientRect().left})")
-        ok(f'{l} form: validation errors shown, "not active" notice (no false success), entries kept',e1==2 and 'ال' in r['st'] if l=='ur' else e1==2 and 'active' in r['st'] and r['v']=='Hello',r)
+        pg.goto(B+path(l,'contact'));pg.evaluate("window.__opened=[];window.open=(url)=>{window.__opened.push(url);return {opener:null}}")
+        pg.click('#enq button');e1=pg.evaluate("[...document.querySelectorAll('#enq .er')].filter(x=>x.textContent).length")
+        pg.fill('#f1','Test name');pg.fill('#f2','03122833429');pg.select_option('#f3',index=1);pg.fill('#f4','Hello');pg.click('#enq button')
+        r=pg.evaluate("()=>({st:document.querySelector('#enq [role=status]').textContent,v:document.getElementById('f4').value,url:window.__opened[0]||'',fs:parseFloat(getComputedStyle(document.querySelector('#enq label')).fontSize),dir:getComputedStyle(document.querySelector('#enq label')).direction,ta:getComputedStyle(document.querySelector('#enq label')).textAlign,ic:document.querySelector('.row .ic').getBoundingClientRect().left>document.querySelector('.row h3').getBoundingClientRect().left})")
+        try:
+            from urllib.parse import urlparse,parse_qs
+            msg=parse_qs(urlparse(r['url']).query).get('text',[''])[0]
+        except Exception:msg=''
+        expected=('دی ایس جے اکیڈمی' in msg and 'Test name' in msg and '03122833429' in msg and 'Hello' in msg) if l=='ur' else ('New enquiry' in msg and 'Test name' in msg and '03122833429' in msg and 'Hello' in msg)
+        ok(f'{l} form: all four fields required; WhatsApp URL contains enquiry; entries kept',e1==4 and r['url'].startswith('https://wa.me/92312283429?text=') and expected and r['v']=='Hello',{'errors':e1,'url':r['url'],'message':msg})
+        ok(f'{l} form: WhatsApp hand-off status is shown',('واٹس ایپ' in r['st']) if l=='ur' else ('WhatsApp' in r['st']),r['st'])
         if l=='ur':ok('ur contact: icons right of text; form labels larger, RTL, start(right)-aligned',r['ic'] and r['fs']>20 and r['dir']=='rtl' and r['ta']=='start',r)
     pg.goto(B+'/ur/admissions/');v=pg.evaluate("()=>[...document.querySelectorAll('.st')].map(s=>{const n=s.querySelector('.num').getBoundingClientRect(),h=s.querySelector('h3').getBoundingClientRect(),b=s.getBoundingClientRect();return [n.left>h.left,Math.abs((n.top+n.bottom)/2-(b.top+b.bottom)/2)<8]})");ok('ur admissions: step numbers on far right, vertically centred',all(a and b for a,b in v),v)
     pg.goto(B+'/en/contact/');h=pg.evaluate("[...document.querySelectorAll('a')].map(a=>a.href)");ok('contact links: tel, WhatsApp, Maps, Instagram, Facebook exact',all(x in h for x in('tel:+923122833429','https://wa.me/923122833429','https://maps.app.goo.gl/KCZ2kx9MxBBRGUBq6','https://www.instagram.com/thesjacademy/','https://www.facebook.com/p/The-SJ-Academy-61592103922502/')))
