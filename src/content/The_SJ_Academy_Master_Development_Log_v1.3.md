@@ -6,7 +6,7 @@
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
 **Implementation:** Completed; repository is the source of truth.  
-**Source filename:** Retained as `The_SJ_Academy_Master_Development_Log_v1.3.md` because the build and QA scripts read this exact path; the document's internal version is 1.4.
+**Source filename:** Retained as `The_SJ_Academy_Master_Development_Log_v1.3.md` because the build and QA scripts read this exact path; the document's internal version is 1.5.
 
 > This is the authoritative project record. It preserves the original planning and approval history and adds a dated final closeout based on the repository, GitHub Actions evidence and the owner's live-site confirmation. Historical status statements remain in their original dated entries; section 18 is the current status authority.
 
@@ -368,7 +368,7 @@ No measured keyword volumes were supplied. These are approved target phrases/sem
 
 - Google Business Profile creation/claiming/management is deferred by the user. Do not create, claim, edit or duplicate a profile.
 - Use the exact authoritative address recorded in §3. Do not use superseded address wording.
-- No public email address is approved. Do not invent one.
+- This was the position in the initial 14 December local-SEO audit. The owner subsequently supplied and approved `thesjacademy@gmail.com`; it is now displayed on the English and Urdu Contact pages and footer (see §18.8).
 - Use only the supplied phone, hours, address and social links. No fabricated testimonials, reviews, student counts or service claims.
 
 ## 9. Development and acceptance gates (original plan; completion recorded in §18)
@@ -461,7 +461,7 @@ Build made self-contained: build.py uses package-relative paths only; fonts, log
 
 Logo links now have an accessible name in both themes. Header logo shows the full logo; its tagline is too small to read at header size (owner decision pending). Footer logo enlarged.
 
-Google Maps embed: exact URL supplied by owner on 14 December 2026 is used on the Contact pages. Contact form remains preview-only (no destination configured). Domain placeholder https://YOUR-DOMAIN is intentional.
+Google Maps embed: exact URL supplied by owner on 14 December 2026 is used on the Contact pages. At this point in the dated history, the contact form was preview-only; it was later replaced by the WhatsApp hand-off recorded in §18.8. Domain placeholder https://YOUR-DOMAIN is intentional.
 
 Open items: header logo tagline unreadable at header size (decision: keep, or approve a header lockup), cross-browser/real-device/screen-reader testing, Qamri font licence text (owner approved use on 15 December 2026), form destination, final domain, owner acceptance.
 
