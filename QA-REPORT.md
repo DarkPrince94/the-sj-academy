@@ -1,5 +1,7 @@
 # QA report — release verification history
-**Latest release QA:** 72 passed, 0 failed — GitHub Actions run #10, commit `858834d2cc2df8bb877bb940612b22dfd30ad834046b4f2af616f04341862df1`. Build, QA and artifact upload all succeeded. See https://github.com/DarkPrince94/the-sj-academy/actions/runs/49587217666.
+**Latest release QA:** 74 passed, 0 failed — GitHub Actions run #26, commit `dbb1c6cfc3eaf316442b1fe7aa8df1520898a45a5365196034458cbef5fa3bdc`. Build, QA and artifact upload all succeeded. See https://github.com/DarkPrince94/the-sj-academy/actions/runs/49626483547.
+
+The earlier 72-pass result (run #10) remains below as historical evidence for the preceding menu-fix release.
 
 **Important:** The detailed 68-check table below is the earlier pre-PR #2 report retained as historical evidence. The final run added explicit desktop-link visibility and tablet/mobile menu-panel visibility assertions (four additional checks), producing 72 passed, 0 failed. The final run's fresh QA-REPORT and screenshots are in the GitHub Actions artifact `sj-academy-qa-evidence` (ID `16903380924`). The owner subsequently confirmed the live menu works and accepted the website.
 
