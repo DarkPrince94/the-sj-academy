@@ -1,10 +1,18 @@
 """QA for dist/. Run: python3 qa.py  (needs `pip install playwright` + `playwright install chromium`). Writes QA-REPORT.md and qa-evidence/."""
-import os,re,json,sys,subprocess,time,html as H
+import atexit,os,re,json,sys,subprocess,time,html as H,socket
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.abspath(__file__));D=R+'/dist';EV=R+'/qa-evidence';os.makedirs(EV,exist_ok=True)
-SITE='https://YOUR-DOMAIN';PORT=8765;SL=['','about','academics','skills-training','admissions','contact'];res=[]
+SITE=os.environ.get('SITE','https://YOUR-DOMAIN').rstrip('/');PORT=8765;SL=['','about','academics','skills-training','admissions','contact'];res=[]
+REPORT=R+'/QA-REPORT.md'
+open(REPORT,'w',encoding='utf8').write('# QA report\\nStatus: RUNNING — do not treat this as a completed result.\\n')
+def mark_incomplete():
+    try:
+        if open(REPORT,encoding='utf8').read().startswith('# QA report\\nStatus: RUNNING'):
+            open(REPORT,'w',encoding='utf8').write('# QA report\\nStatus: INCOMPLETE — QA exited before all checks completed. Do not treat as a passing report.\\n')
+    except OSError: pass
+atexit.register(mark_incomplete)
 def ok(n,c,d=''):res.append((n,'PASS' if c else 'FAIL',str(d)[:170]))
 def path(l,s):return f'/{l}/'+(s+'/' if s else '')
 def read(p):return open(D+p,encoding='utf8').read()
@@ -60,7 +68,20 @@ for y,v in enumerate(rw):
     if v and s0 is None:s0=y
     if not v and s0 is not None:bd.append((s0,y));s0=None
 TF=(bd[-1][1]-bd[-1][0])/FH
-srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT),'--directory',D],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1);B=f'http://localhost:{PORT}'
+srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT),'--directory',D],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+def stop_server():
+    if srv.poll() is None:
+        srv.terminate()
+        try: srv.wait(timeout=3)
+        except subprocess.TimeoutExpired: srv.kill()
+atexit.register(stop_server)
+for _ in range(50):
+    if srv.poll() is not None: raise RuntimeError(f'Local QA server exited with code {srv.returncode}')
+    try:
+        with socket.create_connection(('127.0.0.1',PORT),timeout=.2): break
+    except OSError: time.sleep(.1)
+else: raise RuntimeError('Local QA server did not become ready within five seconds')
+B=f'http://127.0.0.1:{PORT}'
 DEV={'desktop':dict(viewport={'width':1440,'height':900}),'tablet':dict(viewport={'width':820,'height':1180},has_touch=True),'mobile':dict(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)}
 with sync_playwright() as p:
     br=p.chromium.launch();ver=br.version
@@ -103,7 +124,7 @@ with sync_playwright() as p:
             pg.goto(B+path(l,s));o='ur' if l=='en' else 'en';pg.click(f'.lg a[hreflang="{o}"]');pg.wait_for_url(lambda u,e=path(o,s):u.endswith(e));sw.append(1)
     ok('language switch lands on equivalent page (12/12)',len(sw)==12)
     for l in('en','ur'):
-        pg.goto(B+path(l,'about'));ok(f'{l}: logo link→{path(l,'')}; active nav = About',pg.get_attribute('.hd .brand','href')==path(l,'') and pg.get_attribute('nav a[aria-current=page]','href')==path(l,'about'))
+        pg.goto(B+path(l,'about'));ok(f"{l}: logo link→{path(l, '')}; active nav = About",pg.get_attribute('.hd .brand','href')==path(l,'') and pg.get_attribute('nav a[aria-current=page]','href')==path(l,'about'))
     for th in('light','dark'):
         pg.evaluate(f"SJ.set('{th}')");a=pg.evaluate("[...document.querySelectorAll('.hd .brand img')].filter(i=>getComputedStyle(i).display!='none').map(i=>i.alt)");ok(f'logo link has accessible name ({th})',len(a)==1 and len(a[0])>3,a)
     pg.evaluate("SJ.set('auto')");pg.goto(B+'/en/');pg.click('[data-th=dark]');pg.goto(B+'/ur/contact/');t1=pg.evaluate("document.documentElement.dataset.theme");pg.close();pg=ctx.new_page();pg.goto(B+'/en/about/')
@@ -118,8 +139,20 @@ with sync_playwright() as p:
     ctx=br.new_context(viewport={'width':1440,'height':900});pg=ctx.new_page()
     for l in('en','ur'):
         pg.goto(B+path(l,''));pg.wait_for_timeout(8000);ok(f'{l} home: scrolling programme strip has visible text mid-animation',pg.evaluate("[...document.querySelectorAll('.mt2 span')].some(s=>{const r=s.getBoundingClientRect();return r.right>0&&r.left<innerWidth&&r.width>20})"))
-    ctx.close();ctx=br.new_context(**DEV['mobile']);pg=ctx.new_page();pg.goto(B+'/en/');pg.click('.mt');o1=pg.evaluate("document.getElementById('nav').classList.contains('open')");pg.keyboard.press('Escape');o2=pg.evaluate("document.getElementById('nav').classList.contains('open')")
-    pg.click('.mt');pg.click('nav a[href="/en/about/"]');pg.wait_for_url('**/en/about/');ok('mobile menu: opens, Escape closes, link navigates and menu is closed afterwards',o1 and not o2 and not pg.evaluate("document.getElementById('nav').classList.contains('open')"))
+    ctx.close()
+    for dev,opt in DEV.items():
+        ctx=br.new_context(**opt);pg=ctx.new_page();pg.goto(B+'/en/')
+        if dev=='desktop':
+            ok('desktop navigation visible and hamburger hidden',pg.evaluate("getComputedStyle(document.getElementById('nav')).display!=='none'&&getComputedStyle(document.querySelector('.mt')).display==='none'"))
+        else:
+            pg.click('.mt');o1=pg.evaluate("document.getElementById('nav').classList.contains('open')");pg.keyboard.press('Escape');o2=pg.evaluate("document.getElementById('nav').classList.contains('open')")
+            pg.click('.mt');pg.click('nav a[href="/en/about/"]');pg.wait_for_url('**/en/about/');ok(f'{dev} menu: opens, Escape closes, link navigates and menu closes afterwards',o1 and not o2 and not pg.evaluate("document.getElementById('nav').classList.contains('open')"))
+        if dev=='mobile':
+            pg.goto(B+'/ur/');r=pg.evaluate("()=>({runs:document.querySelectorAll('.en-run[lang=en][dir=ltr]').length,font:getComputedStyle(document.querySelector('.en-run')).fontFamily,h2:parseFloat(getComputedStyle(document.querySelector('h2')).fontSize),h3:parseFloat(getComputedStyle(document.querySelector('h3')).fontSize)})")
+            ok('Urdu mobile: embedded English isolated and rendered in Inter',r['runs'] > 0 and 'Inter' in r['font'],r)
+            ok('mobile heading sizes increased (h2 ≥ 40px, h3 ≥ 25px)',r['h2']>=40 and r['h3']>=25,r)
+        ctx.close()
+    ctx=br.new_context(**DEV['mobile']);pg=ctx.new_page()
     for l in('en','ur'):
         pg.goto(B+path(l,'about'));d=pg.evaluate("()=>{const i=document.querySelector('main img'),r=i.getBoundingClientRect();return {s:i.src,a:i.alt,r:r.width/r.height,w:r.width}}");ok(f'mobile {l} About: founder.jpeg shown, alt names M. Bilal, ratio 3:4',d['s'].endswith('/founder.jpeg') and ('Bilal' in d['a'] or 'بلال' in d['a']) and .72<d['r']<.78,d)
     ctx.close()
@@ -133,9 +166,9 @@ with sync_playwright() as p:
     pg.goto(B+'/en/contact/');h=pg.evaluate("[...document.querySelectorAll('a')].map(a=>a.href)");ok('contact links: tel, WhatsApp, Maps, Instagram, Facebook exact',all(x in h for x in('tel:+923122833429','https://wa.me/923122833429','https://maps.app.goo.gl/KCZ2kx9MxBBRGUBq6','https://www.instagram.com/thesjacademy/','https://www.facebook.com/p/The-SJ-Academy-61592103922502/')))
     pg.goto(B+'/en/');pg.keyboard.press('Tab');f1=pg.evaluate("document.activeElement.className");[pg.keyboard.press('Tab') for _ in range(3)];ow=pg.evaluate("parseFloat(getComputedStyle(document.activeElement).outlineWidth)");ok('keyboard: skip link first, visible focus outline',f1=='skip' and ow>=2,(f1,ow))
     ctx.close();ctx=br.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce');pg=ctx.new_page();pg.goto(B+'/en/');q=pg.evaluate("()=>[[...document.querySelectorAll('.rv')].every(e=>getComputedStyle(e).opacity==='1'),getComputedStyle(document.querySelector('.mt2')).animationName]");ok('reduced motion: content visible, marquee stopped',q[0] and q[1]=='none',q);ctx.close();br.close()
-srv.terminate()
+stop_server()
 f=sum(1 for r in res if r[1]=='FAIL')
-open(R+'/QA-REPORT.md','w',encoding='utf8').write(f'# QA report (generated by qa.py)\nStatus: Implemented (reported). Tested (reported): automated checks run by the build author. Independently verified: NO. Accepted: NO.\nEnvironment: headless Chromium {ver} via Playwright, build served locally from dist/. Reported by the build author; not independently verified.\nResult: {len(res)-f} passed, {f} failed.\n\n| Check | Result | Detail |\n|---|---|---|\n'+'\n'.join(f'| {a} | {b} | {c.replace("|","/")} |' for a,b,c in res)+'''
+open(REPORT,'w',encoding='utf8').write(f'# QA report (generated by qa.py)\nStatus: Implemented (reported). Tested (reported): automated checks run by the build author. Independently verified: NO. Accepted: NO.\nEnvironment: headless Chromium {ver} via Playwright, build served locally from dist/. Reported by the build author; not independently verified.\nResult: {len(res)-f} passed, {f} failed.\n\n| Check | Result | Detail |\n|---|---|---|\n'+'\n'.join(f'| {a} | {b} | {c.replace("|","/")} |' for a,b,c in res)+'''
 
 ## Not performed
 - Safari/Firefox and real phones or tablets; screen-reader testing; Lighthouse/CLS measurement.
@@ -146,3 +179,5 @@ open(R+'/QA-REPORT.md','w',encoding='utf8').write(f'# QA report (generated by qa
 - Logo legibility is judged from measured pixel sizes and a visual look at sample screenshots only.
 ''')
 print(len(res)-f,'passed',f,'failed');[print(r) for r in res if r[1]=='FAIL']
+if f:
+    sys.exit(1)
