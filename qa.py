@@ -143,10 +143,12 @@ with sync_playwright() as p:
     for dev,opt in DEV.items():
         ctx=br.new_context(**opt);pg=ctx.new_page();pg.goto(B+'/en/')
         if dev=='desktop':
-            ok('desktop navigation visible and hamburger hidden',pg.evaluate("getComputedStyle(document.getElementById('nav')).display!=='none'&&getComputedStyle(document.querySelector('.mt')).display==='none'"))
+            ok('desktop navigation: all six links visible; hamburger hidden',pg.evaluate("()=>{const n=document.getElementById('nav'),b=document.querySelector('.mt'),a=[...n.querySelectorAll('a')];return getComputedStyle(n).display!=='none'&&a.length===6&&a.every(x=>{const r=x.getBoundingClientRect(),s=getComputedStyle(x);return s.display!=='none'&&s.visibility==='visible'&&r.width>0&&r.height>0})&&getComputedStyle(b).display==='none'}"))
         else:
-            pg.click('.mt');o1=pg.evaluate("document.getElementById('nav').classList.contains('open')");pg.keyboard.press('Escape');o2=pg.evaluate("document.getElementById('nav').classList.contains('open')")
-            pg.click('.mt');pg.click('nav a[href="/en/about/"]');pg.wait_for_url('**/en/about/');ok(f'{dev} menu: opens, Escape closes, link navigates and menu closes afterwards',o1 and not o2 and not pg.evaluate("document.getElementById('nav').classList.contains('open')"))
+            visible=pg.evaluate("()=>{const b=document.querySelector('.mt'),r=b.getBoundingClientRect(),s=getComputedStyle(b);return s.display!=='none'&&s.visibility==='visible'&&r.width>0&&r.height>0}")
+            pg.click('.mt');o1=pg.evaluate("()=>{const n=document.getElementById('nav'),r=n.getBoundingClientRect(),s=getComputedStyle(n);return n.classList.contains('open')&&s.display!=='none'&&s.visibility==='visible'&&r.height>innerHeight*.5&&r.top<innerHeight&&r.bottom>innerHeight*.8}")
+            pg.keyboard.press('Escape');o2=pg.evaluate("document.getElementById('nav').classList.contains('open')")
+            pg.click('.mt');pg.click('nav a[href="/en/about/"]');pg.wait_for_url('**/en/about/');ok(f'{dev} menu: button visible, full-height panel opens, Escape closes, link navigates and menu closes',visible and o1 and not o2 and not pg.evaluate("document.getElementById('nav').classList.contains('open')"))
         if dev=='mobile':
             pg.goto(B+'/ur/');r=pg.evaluate("()=>({runs:document.querySelectorAll('.en-run[lang=en][dir=ltr]').length,font:getComputedStyle(document.querySelector('.en-run')).fontFamily,h2:parseFloat(getComputedStyle(document.querySelector('h2')).fontSize),h3:parseFloat(getComputedStyle(document.querySelector('h3')).fontSize)})")
             ok('Urdu mobile: embedded English isolated and rendered in Inter',r['runs'] > 0 and 'Inter' in r['font'],r)
