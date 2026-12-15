@@ -169,7 +169,7 @@ with sync_playwright() as p:
             msg=parse_qs(urlparse(r['url']).query).get('text',[''])[0]
         except Exception:msg=''
         expected=('دی ایس جے اکیڈمی' in msg and 'Test name' in msg and '03122833429' in msg and 'Hello' in msg) if l=='ur' else ('New enquiry' in msg and 'Test name' in msg and '03122833429' in msg and 'Hello' in msg)
-        ok(f'{l} form: all four fields required; WhatsApp URL contains enquiry; entries kept',e1==4 and r['url'].startswith('https://wa.me/92312283429?text=') and expected and r['v']=='Hello',{'errors':e1,'url':r['url'],'message':msg})
+        ok(f'{l} form: all four fields required; WhatsApp URL contains enquiry; entries kept',e1==4 and r['url'].startswith('https://wa.me/923122833429?text=') and expected and r['v']=='Hello',{'errors':e1,'url':r['url'],'message':msg})
         ok(f'{l} form: WhatsApp hand-off status is shown',('واٹس ایپ' in r['st']) if l=='ur' else ('WhatsApp' in r['st']),r['st'])
         if l=='ur':ok('ur contact: icons right of text; form labels larger, RTL, start(right)-aligned',r['ic'] and r['fs']>20 and r['dir']=='rtl' and r['ta']=='start',r)
     pg.goto(B+'/ur/admissions/');v=pg.evaluate("()=>[...document.querySelectorAll('.st')].map(s=>{const n=s.querySelector('.num').getBoundingClientRect(),h=s.querySelector('h3').getBoundingClientRect(),b=s.getBoundingClientRect();return [n.left>h.left,Math.abs((n.top+n.bottom)/2-(b.top+b.bottom)/2)<8]})");ok('ur admissions: step numbers on far right, vertically centred',all(a and b for a,b in v),v)
