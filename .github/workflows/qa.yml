@@ -28,3 +28,12 @@ jobs:
         run: python build.py
       - name: Run responsive and content QA
         run: python qa.py
+      - name: Upload QA report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sj-academy-qa-evidence
+          path: |
+            QA-REPORT.md
+            qa-evidence/
+          if-no-files-found: ignore
