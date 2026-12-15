@@ -94,3 +94,9 @@ html[lang=ur] .pill{font-size:1.08rem;line-height:1.7;padding-block:.4rem}
 html[lang=ur] .loc{font-size:1.12rem}
 html[lang=ur] .btn{line-height:1.8}
 html[lang=ur] .fg p,html[lang=ur] .cp,html[lang=ur] .note,html[lang=ur] .er{font-size:1rem;line-height:1.9}
+
+@media(max-width:560px){
+html[lang=ur] h1{font-size:clamp(2.6rem,9vw,3.8rem);line-height:1.9}
+html[lang=ur] h2{font-size:2.55rem;line-height:1.9}
+html[lang=ur] h3{font-size:1.65rem;line-height:1.9}
+}
