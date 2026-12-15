@@ -517,3 +517,14 @@ Status: Implemented (reported) on feature branch; pull request #2 opened. Automa
 - Added a language-appropriate email label and envelope icon to the Contact details section.
 - The free WhatsApp enquiry hand-off is being reviewed in pull request #4. It opens a prefilled message to the Academy's existing WhatsApp number; visitors must press Send themselves.
 - Automated checks and manual device verification are pending. These changes are not approved for publication, merged, or deployed. Explicit owner approval remains required before merge/deployment.
+
+
+## Change record — 16 December 2026
+
+### Gulzar Urdu typeface preview — owner-approved
+
+- Owner confirmed on 16 December 2026 that the intended font is **Gulzar** (not a separate typeface named Ghazi) and approved a controlled visual preview.
+- Added the original **Gulzar-Regular.ttf** from the official Google Fonts project source, with its accompanying **SIL Open Font License 1.1** notice. The font is self-hosted by the site build; it does not depend on a live Google Fonts request.
+- Applied Gulzar as the first-choice font only to Urdu-language body text, Urdu headings, Urdu navigation and the Urdu programme strip. Existing AA Sameer Qamri remains in the CSS font stack as a fallback; English typography is unchanged.
+- Build pipeline copies Gulzar into the generated site and preloads it only on Urdu pages. No font-size, content, colour, page structure, or responsive breakpoint changes are included in this font preview.
+- Status: **Implemented on preview branch; automated build/QA and visual review pending. Not merged, not deployed, not owner-accepted.** The owner will assess the rendered appearance before any publication decision.

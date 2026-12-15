@@ -25,3 +25,12 @@ Assumption: the instruction did not name the variant; the tagline-free header lo
 
 
 Owner confirmation — 15 Dec 2026: tagline-free header lockup is the approved variant; full logo remains in footer and elsewhere. No final site acceptance implied.
+
+
+---
+# Change report — Gulzar Urdu font preview (16 Dec 2026)
+Status: Implemented on preview branch. Automated QA: pending. Independent visual verification: pending. Owner acceptance: pending. Not merged or deployed.
+- Added the original Gulzar-Regular.ttf to src/assets/fonts and included the official SIL Open Font License 1.1 notice alongside it.
+- Updated src/css/style.css so Gulzar is the first-choice typeface for Urdu body text, headings, navigation and the Urdu programme strip. AA Sameer Qamri remains the fallback.
+- Updated build.py to copy the font into dist/assets/fonts and preload it on Urdu pages only.
+- English font rules, font sizes, content, colours, layout rules and mobile breakpoints were not intentionally changed.
