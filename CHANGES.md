@@ -34,3 +34,9 @@ Status: Implemented on preview branch. Automated QA: pending. Independent visual
 - Updated src/css/style.css so Gulzar is the first-choice typeface for Urdu body text, headings, navigation and the Urdu programme strip. AA Sameer Qamri remains the fallback.
 - Updated build.py to copy the font into dist/assets/fonts and preload it on Urdu pages only.
 - English font rules, font sizes, content, colours, layout rules and mobile breakpoints were not intentionally changed.
+
+
+## Gulzar preview — QA result (16 Dec 2026)
+- GitHub Actions quality-check run #28 (ID 49630290581): build passed; responsive/content QA 74 passed, 0 failed.
+- QA report and screenshots uploaded as artifact sj-academy-qa-evidence (ID 16922970934).
+- Owner visual review remains pending. Not merged, deployed or accepted.
