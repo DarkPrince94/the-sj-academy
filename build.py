@@ -88,7 +88,7 @@ def home(l):
     s4=f'''<section class="sec"><div class="w">{head(l,4)}<p class="lead rv">{E(G(l,4,"Intro"))}</p><ol class="steps">{r4}</ol><p class="big acc rv">{E(G(l,4,"Closing"))}</p><p>{link(l,"skills-training","btn p")}</p></div></section>'''
     c5=''.join(f'<article class="cd rv"><span class="num">0{i+1}</span><h3>{E(t)}</h3><p>{E(b)}</p></article>' for i,(t,b) in enumerate(KV(l,5)))
     s5=f'''<section class="sec inv"><div class="w">{head(l,5)}<p class="lead rv">{E(G(l,5,"Intro"))}</p><div class="grid4">{c5}</div><p class="big rv">{E(G(l,5,"Closing"))}</p></div></section>'''
-    s6=f'''<section class="sec"><div class="w">{head(l,6)}<p class="lead rv">{E(G(l,6,"Intro"))}</p><h3 class="rv sub">{E(G(l,6,"Heading"))}</h3>{steps(l)}</div></section>{cta6(l)}<div class="w lk">{link(l,"admissions","btn p")}</div>'''
+    s6=f'''<section class="sec"><div class="w">{head(l,6)}<p class="lead rv">{E(G(l,6,"Intro"))}</p><h3 class="rv sub">{E(G(l,6,"Heading"))}</h3>{steps(l)}</div></section>{cta6(l,"home-cta")}<div class="w lk">{link(l,"admissions","btn p")}</div>'''
     return hero+s2+s3+s4+s5+s6
 def admissions(l):
     return f'''<section class="pg"><div class="w two">{head(l,6,"h1")}<div>{ph("admissions.jpg",M[l]["alt"]["admissions"])}</div></div></section><section class="sec"><div class="w"><p class="lead rv">{E(G(l,6,"Intro"))}</p><h2 class="rv sub">{E(G(l,6,"Heading"))}</h2>{steps(l)}</div></section>{cta6(l,"admissions-cta")}<div class="w lk">{link(l,"contact","btn p")}</div>'''
