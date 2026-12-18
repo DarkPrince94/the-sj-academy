@@ -417,3 +417,44 @@ html[lang=ur] main .er {
     line-height:2.18;
   }
 }
+
+/* Urdu-only final alignment pass: right-aligned navigation, optically centered buttons, orange subheadings. */
+@media(min-width:981px){
+  html[lang=ur] .hd nav{
+    justify-content:flex-start;
+    text-align:right;
+    direction:rtl;
+    margin-inline-start:auto;
+    margin-inline-end:0;
+  }
+  html[lang=ur] .hd nav a{
+    text-align:right;
+  }
+}
+html[lang=ur] .btn{
+  padding-block:1.05rem .35rem;
+  line-height:2.05;
+  align-items:center;
+}
+html[lang=ur] .sub,
+html[lang=ur] .sh .sub,
+html[lang=ur] .row h3{
+  color:var(--o);
+}
+@media(max-width:980px){
+  html[lang=ur] nav{
+    align-items:stretch;
+    text-align:right;
+    direction:rtl;
+  }
+  html[lang=ur] nav a{
+    justify-content:flex-start;
+    text-align:right;
+  }
+}
+@media(max-width:560px){
+  html[lang=ur] .btn{
+    padding-block:.95rem .3rem;
+    line-height:2.05;
+  }
+}
