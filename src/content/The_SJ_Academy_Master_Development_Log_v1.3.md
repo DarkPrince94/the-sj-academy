@@ -2,7 +2,7 @@
 
 **Document version:** 1.6 (post-release mobile navigation correction)  
 **Last updated:** 18 December 2026 (PKT)  
-**Project stage:** Complete — deployed, automated-tested, owner-verified and accepted; post-release contact corrections recorded  
+**Project stage:** Complete — deployed, automated-tested, owner-verified and accepted; post-release contact and mobile-navigation corrections recorded  
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
 **Implementation:** Completed; repository is the source of truth.  
