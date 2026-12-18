@@ -575,3 +575,34 @@ html[lang=ur] .row h3{
     line-height:2.3;
   }
 }
+
+/* Seventh Gulzar pass: restore vertical balance in every Urdu pill and give mobile menu rows enough room.
+   Desktop Urdu navigation remains unchanged. */
+html[lang=ur] p.pill{
+  min-height:3.7rem;
+  height:auto;
+  padding-block:.2rem .45rem;
+  padding-inline:1.35rem;
+  line-height:1.85;
+  align-items:center;
+  justify-content:center;
+}
+@media(max-width:560px){
+  html[lang=ur] p.pill{
+    min-height:3.45rem;
+    padding-block:.12rem .4rem;
+    padding-inline:1.1rem;
+    line-height:1.85;
+  }
+}
+@media(max-width:980px){
+  html[lang=ur] .hd nav a{
+    display:flex;
+    height:auto;
+    min-height:5.1rem;
+    padding-block:.45rem .7rem;
+    line-height:2.4;
+    white-space:normal;
+    overflow:visible;
+  }
+}
