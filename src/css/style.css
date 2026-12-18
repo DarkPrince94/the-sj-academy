@@ -121,3 +121,130 @@ html[lang=ur] .cta h2,html[lang=ur] .cta .big{color:#fff}
  html[lang=ur] p,html[lang=ur] .lead,html[lang=ur] .st p,html[lang=ur] .cd p,html[lang=ur] .row p{font-size:1.25rem;line-height:2}
  html[lang=ur] nav a{font-size:1.85rem}
 }
+
+/* Gulzar refinement: let Urdu glyphs breathe; layout follows the type, not the reverse. */
+html[lang=ur] body{
+  line-height:2.2;
+}
+html[lang=ur] p,
+html[lang=ur] li,
+html[lang=ur] label{
+  line-height:2.2;
+}
+html[lang=ur] h1,
+html[lang=ur] h2,
+html[lang=ur] h3,
+html[lang=ur] .big{
+  line-height:2.05;
+  padding-block:.08em .16em;
+  overflow:visible;
+}
+html[lang=ur] h1{margin-block-end:1.6rem}
+html[lang=ur] h2{margin-block-end:1.35rem}
+html[lang=ur] h3{margin-block-end:.65rem}
+html[lang=ur] .lead,
+html[lang=ur] .st p,
+html[lang=ur] .cd p,
+html[lang=ur] .row p{
+  font-size:1.38rem;
+  line-height:2.2;
+  margin-block:.45rem 1rem;
+}
+html[lang=ur] .pg .two,
+html[lang=ur] .sec .two{
+  column-gap:clamp(2.5rem,7vw,7rem);
+}
+html[lang=ur] .sh{margin-block-end:2.4rem}
+html[lang=ur] .sub{margin-block:3rem 1rem}
+html[lang=ur] .pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:3.2rem;
+  padding:.45rem 1.35rem .7rem;
+  margin-block:0 1.6rem;
+  line-height:2;
+  font-size:1.2rem;
+  white-space:normal;
+}
+html[lang=ur] .pill::before{flex:none}
+html[lang=ur] nav{
+  align-items:center;
+  gap:clamp(.8rem,1.5vw,1.5rem);
+  line-height:2;
+}
+html[lang=ur] nav a{
+  display:inline-flex;
+  align-items:center;
+  min-height:3.4rem;
+  padding:.35rem .15rem .65rem;
+  line-height:2;
+}
+html[lang=ur] .btn{
+  min-height:3.5rem;
+  padding:.55rem 1.5rem .85rem;
+  line-height:2;
+}
+html[lang=ur] .st{
+  align-items:start;
+  gap:1.4rem clamp(1.4rem,4vw,3rem);
+  padding-block:2rem;
+}
+html[lang=ur] .st h3{margin-block:0 .65rem}
+html[lang=ur] .cd{gap:1.2rem;padding-block:2rem}
+html[lang=ur] .row{gap:1.4rem;padding-block:1.8rem}
+html[lang=ur] .row h3{line-height:2;margin-block:0 .55rem}
+html[lang=ur] .f{gap:1.5rem}
+html[lang=ur] .f label{line-height:2.1}
+html[lang=ur] .f input,
+html[lang=ur] .f select,
+html[lang=ur] .f textarea{
+  line-height:2;
+  min-height:3.6rem;
+  padding:.65rem 1rem .9rem;
+}
+html[lang=ur] .fg{row-gap:2.5rem}
+html[lang=ur] .fg p,
+html[lang=ur] .cp,
+html[lang=ur] .note,
+html[lang=ur] .er{line-height:2.1}
+@media(max-width:980px){
+  html[lang=ur] nav{
+    align-items:stretch;
+    gap:.25rem;
+    padding-block:1.2rem 2rem;
+  }
+  html[lang=ur] nav a{
+    display:flex;
+    min-height:3.8rem;
+    padding:.55rem .25rem .85rem;
+    font-size:2rem;
+    line-height:2;
+  }
+}
+@media(max-width:560px){
+  html[lang=ur] body{line-height:2.2}
+  html[lang=ur] h1{font-size:clamp(2.75rem,9.5vw,3.8rem);line-height:2.05}
+  html[lang=ur] h2{font-size:clamp(2.4rem,8vw,3.15rem);line-height:2.05}
+  html[lang=ur] h3{font-size:1.75rem;line-height:2.05}
+  html[lang=ur] p,
+  html[lang=ur] .lead,
+  html[lang=ur] .st p,
+  html[lang=ur] .cd p,
+  html[lang=ur] .row p{
+    font-size:1.28rem;
+    line-height:2.2;
+  }
+  html[lang=ur] .pill{
+    min-height:3rem;
+    padding:.35rem 1.1rem .6rem;
+    margin-block-end:1.35rem;
+    font-size:1.12rem;
+  }
+  html[lang=ur] .btn{
+    min-height:3.4rem;
+    padding:.45rem 1.2rem .75rem;
+  }
+  html[lang=ur] .st{padding-block:1.7rem}
+  html[lang=ur] .cd{padding:1.7rem}
+  html[lang=ur] .row{padding-block:1.5rem}
+}
