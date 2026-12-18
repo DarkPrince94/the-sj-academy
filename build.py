@@ -69,9 +69,10 @@ def link(l,slug,cls='btn s'):return f'<a class="{cls}" href="{u(l,slug)}">{E(M[l
 def ph(f,alt,cls=''):return f'<figure class="ph {cls} rv"><img src="{BASE_PATH}/assets/img/{f}" alt="{E(alt)}" width="1200" height="1500" loading="lazy"></figure>'
 def steps(l):
     return '<ol class="steps">'+''.join(f'<li class="st rv"><span class="num">{n}</span><div><h3>{E(t)}</h3><p>{E(b)}</p></div></li>' for n,t,b in STEPS(l,6))+'</ol>'
-def cta6(l):
+def cta6(l, extra_class=''):
     ct=G(l,6,'CTA text') or G(l,6,'CTA body');pn=G(l,6,'CTA panel');cn=G(l,6,'Contact') or G(l,6,'Contact line')
-    return f'<section class="cta rv"><div class="w"><h2>{E(G(l,6,"CTA heading"))}</h2><p class="lead">{E(ct)}</p><p class="big">{E(pn)}</p><p class="cn">{tel(cn)}</p></div></section>'
+    classes='cta rv'+(f' {extra_class}' if extra_class else '')
+    return f'<section class="{classes}"><div class="w"><h2>{E(G(l,6,"CTA heading"))}</h2><p class="lead">{E(ct)}</p><p class="big">{E(pn)}</p><p class="cn">{tel(cn)}</p></div></section>'
 def home(l):
     h=lambda k:G(l,1,k)
     cta=h('CTAs').split(' / ')
@@ -90,7 +91,7 @@ def home(l):
     s6=f'''<section class="sec"><div class="w">{head(l,6)}<p class="lead rv">{E(G(l,6,"Intro"))}</p><h3 class="rv sub">{E(G(l,6,"Heading"))}</h3>{steps(l)}</div></section>{cta6(l)}<div class="w lk">{link(l,"admissions","btn p")}</div>'''
     return hero+s2+s3+s4+s5+s6
 def admissions(l):
-    return f'''<section class="pg"><div class="w two">{head(l,6,"h1")}<div>{ph("admissions.jpg",M[l]["alt"]["admissions"])}</div></div></section><section class="sec"><div class="w"><p class="lead rv">{E(G(l,6,"Intro"))}</p><h2 class="rv sub">{E(G(l,6,"Heading"))}</h2>{steps(l)}</div></section>{cta6(l)}<div class="w lk">{link(l,"contact","btn p")}</div>'''
+    return f'''<section class="pg"><div class="w two">{head(l,6,"h1")}<div>{ph("admissions.jpg",M[l]["alt"]["admissions"])}</div></div></section><section class="sec"><div class="w"><p class="lead rv">{E(G(l,6,"Intro"))}</p><h2 class="rv sub">{E(G(l,6,"Heading"))}</h2>{steps(l)}</div></section>{cta6(l,"admissions-cta")}<div class="w lk">{link(l,"contact","btn p")}</div>'''
 def contact(l):
     g=lambda k:G(l,7,k);sb=SUBS(l,7)
     if l=='en':
