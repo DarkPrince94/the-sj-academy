@@ -44,6 +44,7 @@ Owner confirmation — 15 Dec 2026: tagline-free header lockup is the approved v
 - Mirrored the Admissions Urdu sizing for `h2` and `p.big` on desktop and mobile; the middle `p.lead` remains unchanged.
 - The rule is scoped only to the Home page closing callout; Admissions and other sections remain unaffected.
 - PR #11 merged into `main` by squash on 18 Dec 2026 (merge commit `c98f7d607305d8d7a66ee0538f9c6d173d2683440d90d95912c59f9e4d37c068`).
-- Pre-merge quality checks passed (run #64). Post-merge QA run #65 was still running at the time of this update.
-- GitHub Pages deployment workflow run #12 completed successfully, including the deploy job.
-- Owner reviewed and approved the local preview. Independent live visual verification remains unconfirmed.
+- Pre-merge quality checks passed (run #64); post-merge quality checks also passed (run #65), including bilingual build and responsive/content QA.
+- GitHub Pages deployment workflow run #12 completed successfully; both build and deploy jobs passed.
+- Owner reviewed and approved the local preview. Independent visual inspection of the public live page is not claimed.
+- PR #11 is merged and closed; no open pull requests remain. Release and documentation closeout: **complete**.
