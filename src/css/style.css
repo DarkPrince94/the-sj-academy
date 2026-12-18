@@ -635,3 +635,25 @@ html[lang=ur] p.pill{
     justify-content:flex-start;
   }
 }
+
+
+/* Admissions-only callout sizing: keep the explanatory lead at its normal size,
+   while reducing the heading and closing emphasis in the third panel. */
+html[lang=ur] .admissions-cta h2{
+  font-size:clamp(2.25rem,4.2vw,3.5rem);
+  line-height:1.95;
+}
+html[lang=ur] .admissions-cta p.big{
+  font-size:clamp(1.45rem,2.4vw,2rem);
+  line-height:2;
+}
+@media(max-width:560px){
+  html[lang=ur] .admissions-cta h2{
+    font-size:2.15rem;
+    line-height:2;
+  }
+  html[lang=ur] .admissions-cta p.big{
+    font-size:1.45rem;
+    line-height:2;
+  }
+}
