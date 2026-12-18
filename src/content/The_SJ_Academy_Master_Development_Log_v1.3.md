@@ -535,3 +535,16 @@ Implementation: PR #10, “Adopt Gulzar with a clear Urdu typography hierarchy�
 Automated verification: GitHub Actions quality-check run #60 completed successfully (conclusion: success) against the PR head commit `464bf003e85b2b1a94537fb09e7714bb960097d9a57991ef8ba248345b08d2df`.
 
 Publication status at time of this log entry: merge completed; GitHub Pages deployment workflow run #9 was in progress. Live deployment completion, post-deployment URL verification and independent cross-browser/device verification are not claimed by this entry. Owner has approved the design and publication scope; final live-site verification remains a separate status.
+
+
+## 19. Homepage closing callout typography — 18 December 2026
+
+Owner requested the same third-panel typography treatment used on Admissions for the matching closing callout on the Home page.
+
+Implemented on feature branch `feat/homepage-callout-typography`:
+- Added a dedicated `home-cta` class to the Home page closing callout only.
+- Mirrored the Admissions Urdu sizing for the `h2` and `p.big`, including the mobile breakpoint.
+- Kept the middle explanatory `p.lead` unchanged.
+- Admissions styling remains separately scoped; no other homepage sections or pages are targeted.
+
+Status: implementation prepared in pull request for review. Automated QA, merge, deployment, live visual verification and owner acceptance are pending.
