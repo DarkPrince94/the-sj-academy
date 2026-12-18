@@ -77,3 +77,9 @@ html[lang=ur] h2{font-size:2.55rem}
 html[lang=ur] h3{font-size:1.65rem;line-height:1.5}
 html[lang=ur] .row h3{font-size:1.5rem}
 }
+
+/* Keep English mobile navigation fully inside the viewport. */
+@media(max-width:980px){
+ html[lang=en] nav{inset-inline:0;width:auto;align-items:stretch}
+ html[lang=en] nav a{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left;white-space:normal;overflow-wrap:anywhere}
+}
