@@ -98,10 +98,10 @@ html[lang=en] .hi{grid-column:2}
 
 /* Gulzar adoption: strong, unmistakable Urdu type hierarchy. */
 html[lang=ur]{font-synthesis:weight}
-html[lang=ur] body{font-family:Gulzar,Qamri,Inter,sans-serif;font-size:118%;line-height:2}
+html[lang=ur] body{font-family:Gulzar,Qamri,Inter,sans-serif;font-synthesis:weight;line-height:2}
 html[lang=ur] p{font-size:1.28rem;line-height:2.05}
 html[lang=ur] .lead,html[lang=ur] .st p,html[lang=ur] .cd p,html[lang=ur] .row p{font-size:1.32rem;line-height:2.05;color:var(--fg)}
-html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .big{font-weight:700;line-height:1.75;color:var(--fg)}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .big:not(.acc){font-weight:700;line-height:1.75;color:var(--fg)}
 html[lang=ur] h1{font-size:clamp(3rem,6.8vw,5.8rem);margin-block-end:1.25rem}
 html[lang=ur] h2{font-size:clamp(2.65rem,5.2vw,4.6rem);margin-block-end:1rem}
 html[lang=ur] h3{font-size:clamp(1.8rem,2.6vw,2.25rem);line-height:1.8}
