@@ -606,3 +606,29 @@ html[lang=ur] p.pill{
     overflow:visible;
   }
 }
+
+/* Eighth Gulzar pass: remove excess lower inset while keeping all glyphs inside pill borders.
+   Mobile menu labels retain natural height and no extra bottom padding. */
+html[lang=ur] p.pill{
+  padding-block-start:.15rem;
+  padding-block-end:0;
+  min-height:3.55rem;
+  line-height:1.9;
+  overflow:visible;
+}
+@media(max-width:560px){
+  html[lang=ur] p.pill{
+    min-height:3.35rem;
+    padding-block-start:.08rem;
+    padding-block-end:0;
+    line-height:1.9;
+  }
+}
+@media(max-width:980px){
+  html[lang=ur] .hd nav a{
+    padding-block-start:.35rem;
+    padding-block-end:0;
+    min-height:4.75rem;
+    line-height:2.35;
+  }
+}
