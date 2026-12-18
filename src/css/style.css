@@ -502,3 +502,76 @@ html[lang=ur] .row h3{
     transform:translateY(.5rem);
   }
 }
+
+
+/* Sixth Gulzar pass: align header controls cleanly and prevent mobile Urdu line collisions.
+   Desktop navigation geometry is intentionally left unchanged. */
+@media(min-width:981px){
+  html[lang=ur] .hd .hb > .ctl{
+    align-items:center;
+  }
+  html[lang=ur] .hd .lg{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:3.7rem;
+    line-height:1.2;
+  }
+  html[lang=ur] .hd .lg a,
+  html[lang=ur] .hd .lg i{
+    display:inline-flex;
+    align-items:center;
+    padding-block:0;
+    line-height:1.2;
+  }
+  html[lang=ur] .hd .thm{
+    align-self:center;
+  }
+}
+@media(max-width:980px){
+  html[lang=ur] .hd .hb > .ctl{
+    align-items:center;
+    align-self:center;
+    transform:translateY(.5rem);
+  }
+  html[lang=ur] .hd .lg{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:2.8rem;
+    direction:ltr;
+    line-height:1.2;
+    padding:0;
+    white-space:nowrap;
+  }
+  html[lang=ur] .hd .lg a,
+  html[lang=ur] .hd .lg i{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    line-height:1.2;
+  }
+  html[lang=ur] .hd .lg a[lang=ur]{
+    direction:rtl;
+  }
+  html[lang=ur] .hd .thm{
+    align-self:center;
+  }
+}
+@media(max-width:560px){
+  html[lang=ur] main p,
+  html[lang=ur] main li,
+  html[lang=ur] main .lead,
+  html[lang=ur] main .st p,
+  html[lang=ur] main .cd p,
+  html[lang=ur] main .row p{
+    line-height:2.4;
+  }
+  html[lang=ur] main h1,
+  html[lang=ur] main h2,
+  html[lang=ur] main h3,
+  html[lang=ur] main .big{
+    line-height:2.3;
+  }
+}
