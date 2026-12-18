@@ -1,7 +1,7 @@
 # The SJ Academy — Master Development Log
 
-**Document version:** 1.5 (final release and contact corrections)  
-**Last updated:** 16 December 2026 (PKT)  
+**Document version:** 1.6 (post-release mobile navigation correction)  
+**Last updated:** 18 December 2026 (PKT)  
 **Project stage:** Complete — deployed, automated-tested, owner-verified and accepted; post-release contact corrections recorded  
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
@@ -623,3 +623,22 @@ Verification and release evidence:
 - Limitation retained: the automated run validates form fields and the generated WhatsApp hand-off/message, but does not prove that WhatsApp opens on every device or that a visitor presses Send and successfully delivers the message. No claim of backend submission or delivery is made.
 
 This entry supersedes the earlier §18.5 statement that the contact form was inactive. The WhatsApp hand-off is now live; its final Send action remains with the visitor.
+
+
+## 18.9 English mobile navigation overflow correction — 18 December 2026 (PKT)
+
+**Status: Implemented, merged, deployed, automated-tested and owner-verified. Closed.**
+
+Owner reported that the English mobile navigation words were being cut off at the left edge and extending beyond the display. The correction was deliberately limited to English navigation at mobile/tablet breakpoints; the Urdu navigation, desktop styling, page content, imagery and other site behaviour were not changed.
+
+PR #8 — [Fix English mobile menu overflow](https://github.com/DarkPrince94/the-sj-academy/pull/8) — changed only `src/css/style.css`. The CSS scopes the correction to `html[lang=en]` under the existing `max-width: 980px` media query, constrains the navigation panel to the viewport using logical inline insets and automatic width, and makes English links full-width, shrinkable, left-aligned and safely wrappable.
+
+Verification and release evidence:
+- PR #8 automated checks: workflow run #39 completed successfully before merge.
+- Owner tested the PR branch locally on the Mac preview and confirmed the English mobile menu displayed correctly.
+- PR #8 was squash-merged into `main` on 18 December 2026. Merge commit: `266c6e14d82c36c4d0aab4f509a9421059cabc403fc1a6aef4218049ac04be47`.
+- Post-merge quality workflow run #40 completed successfully: [GitHub Actions run #40](https://github.com/DarkPrince94/the-sj-academy/actions/runs/50314633022).
+- GitHub Pages deployment workflow run #7 completed successfully: [deployment run #7](https://github.com/DarkPrince94/the-sj-academy/actions/runs/50314633126).
+- Owner confirmed that the live website's English mobile menu now works correctly.
+
+**Final status:** Closed; merged, deployed, automated-tested and owner-verified. This correction does not reopen or alter the previously accepted website scope.
