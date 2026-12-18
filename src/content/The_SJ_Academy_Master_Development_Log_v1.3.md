@@ -1,12 +1,12 @@
 # The SJ Academy — Master Development Log
 
-**Document version:** 1.6 (post-release mobile navigation correction)  
+**Document version:** 1.7 (English desktop hero refinement)  
 **Last updated:** 18 December 2026 (PKT)  
 **Project stage:** Complete — deployed, automated-tested, owner-verified and accepted; post-release contact and mobile-navigation corrections recorded  
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
 **Implementation:** Completed; repository is the source of truth.  
-**Source filename:** Retained as `The_SJ_Academy_Master_Development_Log_v1.3.md` because the build and QA scripts read this exact path; the document's internal version is 1.5.
+**Source filename:** Retained as `The_SJ_Academy_Master_Development_Log_v1.3.md` because the build and QA scripts read this exact path; the document's internal version is 1.7.
 
 > This is the authoritative project record. It preserves the original planning and approval history and adds a dated final closeout based on the repository, GitHub Actions evidence and the owner's live-site confirmation. Historical status statements remain in their original dated entries; section 18 is the current status authority.
 
@@ -595,7 +595,7 @@ The above are optional follow-up/operational items, not open website-build defec
 ### 18.7 Closeout governance
 
 - This §18 is the current source of truth where it conflicts with earlier planning snapshots or interim statuses. Earlier dated records are preserved as history, not silently erased.
-- The source filename remains `The_SJ_Academy_Master_Development_Log_v1.3.md` because build.py and qa.py consume that exact path. The document's internal revision is 1.5; a future path rename must update those references in the same reviewed change.
+- The source filename remains `The_SJ_Academy_Master_Development_Log_v1.3.md` because build.py and qa.py consume that exact path. The document's internal revision is 1.7; a future path rename must update those references in the same reviewed change.
 - No new feature work, external account setup, changes to the existing WhatsApp hand-off, Google Business Profile work or deployment is implied by this documentation closeout.
 - Any future change requires a new, specifically scoped owner instruction and a fresh dated log entry.
 
@@ -642,3 +642,24 @@ Verification and release evidence:
 - Owner confirmed that the live website's English mobile menu now works correctly.
 
 **Final status:** Closed; merged, deployed, automated-tested and owner-verified. This correction does not reopen or alter the previously accepted website scope.
+
+
+## 18.10 English desktop homepage hero image placement — 18 December 2026 (PKT)
+
+**Status: Owner-approved, implemented, locally previewed by owner, merged into main; deployment verification pending at time of this entry.**
+
+The owner reviewed the desktop homepage hero proposal and requested one language-specific adjustment to maintain visual consistency across the English pages:
+- **English desktop:** copy on the left and hero image on the right.
+- **Urdu desktop:** retain the previously reviewed arrangement exactly; no changes requested.
+- **Mobile and tablet:** no changes; the new layout rules are restricted to desktop widths (minimum 901px).
+
+PR #9 — [English desktop homepage hero: image right](https://github.com/DarkPrince94/the-sj-academy/pull/9) — changed only `src/css/style.css` and added desktop-only grid placement rules. The Urdu desktop placement remains as before; English desktop placement is reversed to put the image on the right. Existing mobile/tablet rules are not modified.
+
+Verification and release evidence:
+- Owner reviewed the local PR preview and confirmed the result looked good.
+- PR #9 quality workflow run #43 completed successfully before merge.
+- PR #9 was squash-merged into `main` on 18 December 2026.
+- Merge commit: `4b01a219f529e593b7d46af09b92698e44f93510f2453117e72332b3eb4c4bd2`.
+- GitHub Pages deployment was triggered by the merge; successful completion and live-site verification are to be recorded once confirmed.
+
+**Final scope:** English desktop hero image right; Urdu desktop preserved; mobile/tablet untouched. This is a homepage layout refinement and does not change page content or the previously accepted mobile navigation correction.
