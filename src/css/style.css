@@ -353,3 +353,67 @@ html[lang=ur] .sh .sub{margin-block:1.25rem .9rem}
     line-height:2.2;
   }
 }
+
+/* Third Gulzar pass: larger Urdu reading text and a single-row desktop header. */
+html[lang=ur] main p,
+html[lang=ur] main li {
+  font-size:1.52rem;
+  line-height:2.2;
+}
+html[lang=ur] main .lead,
+html[lang=ur] main .st p,
+html[lang=ur] main .cd p,
+html[lang=ur] main .row p {
+  font-size:1.55rem;
+  line-height:2.2;
+  margin-block:.55rem 1.15rem;
+}
+html[lang=ur] main .fg p,
+html[lang=ur] main .cp,
+html[lang=ur] main .note,
+html[lang=ur] main .er {
+  font-size:1.12rem;
+  line-height:2.05;
+}
+@media(min-width:981px){
+  html[lang=ur] .hd .hb{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:clamp(.45rem,1vw,1rem);
+    min-height:5.5rem;
+    padding-block:.3rem .55rem;
+  }
+  html[lang=ur] .hd .brand{flex:0 0 auto}
+  html[lang=ur] .hd nav{
+    display:flex;
+    flex:1 1 auto;
+    min-width:0;
+    flex-wrap:nowrap;
+    justify-content:center;
+    align-items:center;
+    gap:clamp(.35rem,.85vw,.9rem);
+    margin-inline-start:auto;
+    white-space:nowrap;
+    font-size:clamp(.98rem,1.08vw,1.12rem);
+  }
+  html[lang=ur] .hd nav a{
+    flex:0 0 auto;
+    white-space:nowrap;
+    min-height:3.8rem;
+    padding:.35rem .08rem .85rem;
+    line-height:2.15;
+  }
+  html[lang=ur] .hd .ctl{flex:0 0 auto;gap:clamp(.4rem,.7vw,.75rem)}
+  html[lang=ur] .hd .lg{white-space:nowrap;font-size:.9rem}
+}
+@media(max-width:560px){
+  html[lang=ur] main p,
+  html[lang=ur] main li,
+  html[lang=ur] main .lead,
+  html[lang=ur] main .st p,
+  html[lang=ur] main .cd p,
+  html[lang=ur] main .row p{
+    font-size:1.42rem;
+    line-height:2.18;
+  }
+}
