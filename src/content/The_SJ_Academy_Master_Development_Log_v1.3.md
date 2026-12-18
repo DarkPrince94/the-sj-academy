@@ -517,3 +517,21 @@ Status: Implemented (reported) on feature branch; pull request #2 opened. Automa
 - Added a language-appropriate email label and envelope icon to the Contact details section.
 - The free WhatsApp enquiry hand-off is being reviewed in pull request #4. It opens a prefilled message to the Academy's existing WhatsApp number; visitors must press Send themselves.
 - Automated checks and manual device verification are pending. These changes are not approved for publication, merged, or deployed. Explicit owner approval remains required before merge/deployment.
+
+
+## 18. Gulzar Urdu typography release — 18 December 2026
+
+Owner reviewed the latest local preview and confirmed: “perfect. make all these changes live and update the logs.” This is approval to publish the complete PR #10 scope, including the final Admissions callout adjustment.
+
+Approved scope implemented and merged:
+- Adopted Gulzar as the Urdu site typeface, retaining the existing fallback.
+- Refined Urdu typography hierarchy, sizing, weight and line spacing across the site.
+- Retained the previously reviewed Urdu mobile-menu and pill spacing refinements.
+- Added an Admissions-only `admissions-cta` scope. In that third-panel QA callout, the Urdu `h2` and `p.big` are reduced; the middle `p.lead` is intentionally unchanged. Homepage callouts and other pages are not targeted by this Admissions-specific rule.
+- No hero imagery or unrelated page content was changed in this final adjustment.
+
+Implementation: PR #10, “Adopt Gulzar with a clear Urdu typography hierarchy”, merged into `main` on 18 December 2026 using squash merge. Merge commit: `6de34becaa5eefcf81a199d18513a6640d84ec1ba5ff425c864586cd8bc17940`. PR: https://github.com/DarkPrince94/the-sj-academy/pull/10
+
+Automated verification: GitHub Actions quality-check run #60 completed successfully (conclusion: success) against the PR head commit `464bf003e85b2b1a94537fb09e7714bb960097d9a57991ef8ba248345b08d2df`.
+
+Publication status at time of this log entry: merge completed; GitHub Pages deployment workflow run #9 was in progress. Live deployment completion, post-deployment URL verification and independent cross-browser/device verification are not claimed by this entry. Owner has approved the design and publication scope; final live-site verification remains a separate status.
