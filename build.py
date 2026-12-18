@@ -69,9 +69,10 @@ def link(l,slug,cls='btn s'):return f'<a class="{cls}" href="{u(l,slug)}">{E(M[l
 def ph(f,alt,cls=''):return f'<figure class="ph {cls} rv"><img src="{BASE_PATH}/assets/img/{f}" alt="{E(alt)}" width="1200" height="1500" loading="lazy"></figure>'
 def steps(l):
     return '<ol class="steps">'+''.join(f'<li class="st rv"><span class="num">{n}</span><div><h3>{E(t)}</h3><p>{E(b)}</p></div></li>' for n,t,b in STEPS(l,6))+'</ol>'
-def cta6(l):
+def cta6(l, extra_class=''):
     ct=G(l,6,'CTA text') or G(l,6,'CTA body');pn=G(l,6,'CTA panel');cn=G(l,6,'Contact') or G(l,6,'Contact line')
-    return f'<section class="cta rv"><div class="w"><h2>{E(G(l,6,"CTA heading"))}</h2><p class="lead">{E(ct)}</p><p class="big">{E(pn)}</p><p class="cn">{tel(cn)}</p></div></section>'
+    classes='cta rv'+(f' {extra_class}' if extra_class else '')
+    return f'<section class="{classes}"><div class="w"><h2>{E(G(l,6,"CTA heading"))}</h2><p class="lead">{E(ct)}</p><p class="big">{E(pn)}</p><p class="cn">{tel(cn)}</p></div></section>'
 def home(l):
     h=lambda k:G(l,1,k)
     cta=h('CTAs').split(' / ')
@@ -90,7 +91,7 @@ def home(l):
     s6=f'''<section class="sec"><div class="w">{head(l,6)}<p class="lead rv">{E(G(l,6,"Intro"))}</p><h3 class="rv sub">{E(G(l,6,"Heading"))}</h3>{steps(l)}</div></section>{cta6(l)}<div class="w lk">{link(l,"admissions","btn p")}</div>'''
     return hero+s2+s3+s4+s5+s6
 def admissions(l):
-    return f'''<section class="pg"><div class="w two">{head(l,6,"h1")}<div>{ph("admissions.jpg",M[l]["alt"]["admissions"])}</div></div></section><section class="sec"><div class="w"><p class="lead rv">{E(G(l,6,"Intro"))}</p><h2 class="rv sub">{E(G(l,6,"Heading"))}</h2>{steps(l)}</div></section>{cta6(l)}<div class="w lk">{link(l,"contact","btn p")}</div>'''
+    return f'''<section class="pg"><div class="w two">{head(l,6,"h1")}<div>{ph("admissions.jpg",M[l]["alt"]["admissions"])}</div></div></section><section class="sec"><div class="w"><p class="lead rv">{E(G(l,6,"Intro"))}</p><h2 class="rv sub">{E(G(l,6,"Heading"))}</h2>{steps(l)}</div></section>{cta6(l,"admissions-cta")}<div class="w lk">{link(l,"contact","btn p")}</div>'''
 def contact(l):
     g=lambda k:G(l,7,k);sb=SUBS(l,7)
     if l=='en':
@@ -124,7 +125,7 @@ def layout(l,slug,body):
     logo=lambda c,h='':f'<img class="{c}" src="{BASE_PATH}/assets/img/logo-{h}{"dark" if c=="ld" else "light"}.png" alt="{E(m["brand"])}" width="180" height="100">'
     hrsl=SUBS('en',7)
     ft=f'<footer class="ft"><div class="w fg"><div><a class="brand" href="{u(l)}">{logo("ll")}{logo("ld")}</a></div><div><p>{tel("0312 283 3429")}</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p>{iso(G(l,7,"Our Location") if l=="en" else G(l,7,"Address"))}</p></div><div><p>{E(m["soc"])}</p><p class="soc"><a href="{IG}" target="_blank" rel="noopener">Instagram</a> <a href="{FB}" target="_blank" rel="noopener">Facebook</a></p></div></div><p class="w cp">© 2026 {E(m["brand"])}</p></footer>'
-    page=f'''<!doctype html><html lang="{l}" dir="{"rtl" if l=="ur" else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)}</title><meta name="description" content="{E(d)}"><link rel="canonical" href="{SITE}{u(l,slug)}">{alt}<meta property="og:type" content="website"><meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(d)}"><meta property="og:url" content="{SITE}{u(l,slug)}"><meta property="og:image" content="{SITE}{BASE_PATH}/assets/img/og.png"><meta property="og:locale" content="{l}_PK"><meta property="og:locale:alternate" content="{o}_PK"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{BASE_PATH}/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{BASE_PATH}/assets/img/favicon-192.png"><link rel="preload" href="{BASE_PATH}/assets/fonts/{"aa-sameer-qamri" if l=="ur" else "anton"}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE_PATH}/assets/css/style.css"><script src="{BASE_PATH}/assets/js/theme.js"></script><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body><a class="skip" href="#main">{E(m["skip"])}</a><header class="hd"><div class="w hb"><a class="brand" href="{u(l)}">{logo("ll",HP)}{logo("ld",HP)}</a><nav id="nav" aria-label="{E(m["menu"])}">{nav}</nav><div class="ctl">{sw}<span class="thm" role="group">{th}</span><button class="mt" type="button" aria-expanded="false" aria-controls="nav" aria-label="{E(m["menu"])}"><span></span><span></span></button></div></div></header><main id="main">{body}</main>{ft}<script src="{BASE_PATH}/assets/js/site.js" defer></script></body></html>'''
+    page=f'''<!doctype html><html lang="{l}" dir="{"rtl" if l=="ur" else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)}</title><meta name="description" content="{E(d)}"><link rel="canonical" href="{SITE}{u(l,slug)}">{alt}<meta property="og:type" content="website"><meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(d)}"><meta property="og:url" content="{SITE}{u(l,slug)}"><meta property="og:image" content="{SITE}{BASE_PATH}/assets/img/og.png"><meta property="og:locale" content="{l}_PK"><meta property="og:locale:alternate" content="{o}_PK"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{BASE_PATH}/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{BASE_PATH}/assets/img/favicon-192.png"><link rel="preload" href="{BASE_PATH}/assets/fonts/{"gulzar-regular" if l=="ur" else "anton"}.{"ttf" if l=="ur" else "woff2"}" as="font" type="{"font/ttf" if l=="ur" else "font/woff2"}" crossorigin><link rel="stylesheet" href="{BASE_PATH}/assets/css/style.css"><script src="{BASE_PATH}/assets/js/theme.js"></script><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body><a class="skip" href="#main">{E(m["skip"])}</a><header class="hd"><div class="w hb"><a class="brand" href="{u(l)}">{logo("ll",HP)}{logo("ld",HP)}</a><nav id="nav" aria-label="{E(m["menu"])}">{nav}</nav><div class="ctl">{sw}<span class="thm" role="group">{th}</span><button class="mt" type="button" aria-expanded="false" aria-controls="nav" aria-label="{E(m["menu"])}"><span></span><span></span></button></div></div></header><main id="main">{body}</main>{ft}<script src="{BASE_PATH}/assets/js/site.js" defer></script></body></html>'''
     if l=='ur':
         before,tail=page.split('</header>',1)
         visible,script=tail.split('<script src=',1)
@@ -175,6 +176,7 @@ CSS=CSS.replace('url(/assets/',f'url({BASE_PATH}/assets/')
 open(f'{OUT}/assets/css/style.css','w').write(CSS);open(f'{OUT}/assets/js/site.js','w').write(JS);open(f'{OUT}/assets/js/theme.js','w').write(TH)
 from fontTools.ttLib import TTFont
 tf=TTFont(S+'/assets/fonts/AASameerQamri-Regular.ttf');shutil.copy(S+'/assets/fonts/AASameerQamri-Regular.ttf',f'{OUT}/assets/fonts/aa-sameer-qamri.ttf');tf.flavor='woff2';tf.save(f'{OUT}/assets/fonts/aa-sameer-qamri.woff2')
+shutil.copy(S+'/assets/fonts/Gulzar-Regular.ttf',f'{OUT}/assets/fonts/gulzar-regular.ttf')
 shutil.copy(S+'/assets/fonts/anton.woff2',f'{OUT}/assets/fonts/anton.woff2');shutil.copy(S+'/assets/fonts/inter.woff2',f'{OUT}/assets/fonts/inter.woff2')
 from PIL import ImageOps
 for f in os.listdir(S+'/assets/img'):
