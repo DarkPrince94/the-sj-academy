@@ -607,29 +607,29 @@ html[lang=ur] p.pill{
   }
 }
 
-/* Ninth Gulzar pass: add a subtle top inset while preserving centered pill labels
-   and consistently right-aligned Urdu mobile navigation. */
+/* Tenth Gulzar pass: increase top inset for Urdu pills and mobile menu labels,
+   keeping pill text centered horizontally and menu text aligned to the right. */
 html[lang=ur] p.pill{
-  padding-block-start:.28rem;
+  padding-block-start:.48rem;
   padding-block-end:0;
-  min-height:3.55rem;
+  min-height:3.7rem;
   line-height:1.9;
   overflow:visible;
   text-align:center;
 }
 @media(max-width:560px){
   html[lang=ur] p.pill{
-    min-height:3.35rem;
-    padding-block-start:.22rem;
+    min-height:3.5rem;
+    padding-block-start:.42rem;
     padding-block-end:0;
     line-height:1.9;
   }
 }
 @media(max-width:980px){
   html[lang=ur] .hd nav a{
-    padding-block-start:.5rem;
+    padding-block-start:.75rem;
     padding-block-end:0;
-    min-height:4.75rem;
+    min-height:5rem;
     line-height:2.35;
     text-align:right;
     justify-content:flex-start;
