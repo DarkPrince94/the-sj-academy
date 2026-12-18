@@ -547,4 +547,8 @@ Implemented on feature branch `feat/homepage-callout-typography`:
 - Kept the middle explanatory `p.lead` unchanged.
 - Admissions styling remains separately scoped; no other homepage sections or pages are targeted.
 
-Status: implementation prepared in pull request for review. Automated QA, merge, deployment, live visual verification and owner acceptance are pending.
+Owner reviewed the local preview and approved publication on 18 December 2026. PR #11, “Match homepage closing callout typography to Admissions”, was squash-merged into `main` on 18 December 2026. Merge commit: `c98f7d607305d8d7a66ee0538f9c6d173d2683440d90d95912c59f9e4d37c068`. PR: https://github.com/DarkPrince94/the-sj-academy/pull/11
+
+Automated verification: PR quality-check run #64 completed successfully before merge. Post-merge quality-check run #65 was still in progress when this log was updated. GitHub Pages deployment workflow run #12 completed successfully (conclusion: success), including successful site build, artifact upload and deployment job. The deployment workflow is available at https://github.com/DarkPrince94/the-sj-academy/actions/runs/50334674287.
+
+Status: implemented, pre-merge QA passed, merged and GitHub Pages deployment workflow succeeded. Owner approved the local preview. Independent live visual verification and post-merge QA run #65 completion are not yet confirmed.

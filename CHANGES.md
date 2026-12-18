@@ -43,4 +43,7 @@ Owner confirmation — 15 Dec 2026: tagline-free header lockup is the approved v
 - Added a dedicated `home-cta` class to the Home page closing callout.
 - Mirrored the Admissions Urdu sizing for `h2` and `p.big` on desktop and mobile; the middle `p.lead` remains unchanged.
 - The rule is scoped only to the Home page closing callout; Admissions and other sections remain unaffected.
-- Prepared on branch `feat/homepage-callout-typography`; QA, merge and deployment pending.
+- PR #11 merged into `main` by squash on 18 Dec 2026 (merge commit `c98f7d607305d8d7a66ee0538f9c6d173d2683440d90d95912c59f9e4d37c068`).
+- Pre-merge quality checks passed (run #64). Post-merge QA run #65 was still running at the time of this update.
+- GitHub Pages deployment workflow run #12 completed successfully, including the deploy job.
+- Owner reviewed and approved the local preview. Independent live visual verification remains unconfirmed.
