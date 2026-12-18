@@ -1,8 +1,8 @@
 # The SJ Academy — Master Development Log
 
-**Document version:** 1.2  
-**Last updated:** 14 December 2026 (PKT)  
-**Project stage:** Planning and bilingual content approval  
+**Document version:** 1.3  
+**Last updated:** 18 December 2026 (PKT)  
+**Project stage:** Website implemented, QA-passed and deployed; release closed  
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
 **Intended implementation owner:** Claude (only when explicitly authorised)
@@ -549,6 +549,11 @@ Implemented on feature branch `feat/homepage-callout-typography`:
 
 Owner reviewed the local preview and approved publication on 18 December 2026. PR #11, “Match homepage closing callout typography to Admissions”, was squash-merged into `main` on 18 December 2026. Merge commit: `c98f7d607305d8d7a66ee0538f9c6d173d2683440d90d95912c59f9e4d37c068`. PR: https://github.com/DarkPrince94/the-sj-academy/pull/11
 
-Automated verification: PR quality-check run #64 completed successfully before merge. Post-merge quality-check run #65 was still in progress when this log was updated. GitHub Pages deployment workflow run #12 completed successfully (conclusion: success), including successful site build, artifact upload and deployment job. The deployment workflow is available at https://github.com/DarkPrince94/the-sj-academy/actions/runs/50334674287.
+Automated verification: PR quality-check run #64 completed successfully before merge. Post-merge quality-check run #65 also completed successfully (conclusion: success), including the bilingual site build and responsive/content QA. GitHub Pages deployment workflow run #12 completed successfully (conclusion: success), including the site build, artifact upload and deployment job. Deployment record: https://github.com/DarkPrince94/the-sj-academy/actions/runs/50334674287.
 
-Status: implemented, pre-merge QA passed, merged and GitHub Pages deployment workflow succeeded. Owner approved the local preview. Independent live visual verification and post-merge QA run #65 completion are not yet confirmed.
+Final status: implemented, locally previewed and approved by the owner, pre-merge and post-merge QA passed, merged into `main`, and deployed successfully to GitHub Pages. PR #11 is closed as merged; no open pull requests remain. No further release actions are outstanding. Independent visual inspection of the public live page is not claimed in this record.
+
+
+## 20. Final release and documentation closeout — 18 December 2026
+
+Post-merge verification was rechecked after the initial section 19 entry: GitHub Actions quality-check run #65 completed successfully, including the bilingual build and responsive/content QA. GitHub Pages deployment run #12 completed successfully, with both build and deploy jobs successful. PR #11 is merged; the repository has no open pull requests. The owner approved the local preview and confirmed project completion. Section 19 and the change report were reconciled with these final results. Project release and documentation closeout: **Closed**. No further release actions are outstanding. Independent live visual inspection is not claimed.
