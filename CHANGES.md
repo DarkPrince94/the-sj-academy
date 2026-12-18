@@ -25,3 +25,13 @@ Assumption: the instruction did not name the variant; the tagline-free header lo
 
 
 Owner confirmation — 15 Dec 2026: tagline-free header lockup is the approved variant; full logo remains in footer and elsewhere. No final site acceptance implied.
+
+
+---
+# Gulzar Urdu typography release — 18 Dec 2026
+- PR #10 merged to `main` (squash merge commit `6de34becaa5eefcf81a199d18513a6640d84ec1ba5ff425c864586cd8bc17940`).
+- Adopted Gulzar and refined Urdu type hierarchy, body sizing, weight and spacing; retained the existing fallback.
+- Included reviewed Urdu menu and pill spacing refinements.
+- Admissions third-panel QA callout now has a dedicated `admissions-cta` class. Urdu `h2` and `p.big` are reduced only there; `p.lead` remains unchanged.
+- GitHub Actions quality checks passed (PR run #60).
+- GitHub Pages deployment run #9 started after merge; live completion and post-deployment verification were pending at the time of this entry.
