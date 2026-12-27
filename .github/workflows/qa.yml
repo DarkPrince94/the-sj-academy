@@ -1,16 +1,18 @@
 name: SJ Academy quality checks
+
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  workflow_call:
+
 permissions:
   contents: read
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     env:
-      SITE: https://YOUR-DOMAIN
+      SITE: https://darkprince94.github.io
       BASE_PATH: ""
     steps:
       - name: Check out source
@@ -21,10 +23,10 @@ jobs:
           python-version: "3.11"
       - name: Install build and test requirements
         run: |
-          pip install -r requirements.txt
-          pip install playwright
+          python -m pip install -r requirements.txt
+          python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Build the bilingual site
+      - name: Build the bilingual site for root-path QA
         run: python build.py
       - name: Run responsive and content QA
         run: python qa.py
