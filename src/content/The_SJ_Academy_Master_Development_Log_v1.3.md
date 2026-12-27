@@ -1,13 +1,13 @@
 # The SJ Academy — Master Development Log
 
 **Document version:** 1.3  
-**Last updated:** 18 December 2026 (PKT)  
-**Project stage:** Website implemented, QA-passed and deployed; release closed  
+**Last updated:** 28 December 2026 (PKT)  
+**Project stage:** Website release closed; final deployment recorded as successful on 18 December 2026  
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
-**Intended implementation owner:** Claude (only when explicitly authorised)
+**Implementation history:** See the dated implementation and release entries below.
 
-> This is the authoritative working record established from the available SJ Academy project conversation context on 14 December 2026. It records approved content and decisions, separates approval from implementation, and must be maintained as the project proceeds. No website coding or testing is claimed to have started.
+## Current status — read this first\n\nThe website is complete. The final release was approved, merged into `main`, passed the recorded GitHub Actions checks and was deployed to GitHub Pages on **18 December 2026**. The owner confirmed that the project was finished.\n\nThis file contains both the original planning record and the later implementation history. Some early sections describe what was true on 14 December 2026, before the website was built. Those early statements are historical snapshots, not the current project status. Later dated entries—especially sections 18, 19 and 20—record what happened afterwards and take priority when describing the final release.\n\nThis is the detailed source of truth for approved wording and project decisions. The short guides in the repository help readers find their way; they do not replace this record.\n\n## How to use this document\n\n- **Need the current release status?** Read this opening section and section 20.\n- **Need approved website wording?** Use sections 6–8 and the separate approved-copy document.\n- **Need to understand a design or technical decision?** Find its dated entry in the relevant section.\n- **See an old note saying work was not started or was pending?** Check its date and read the later entries before treating it as current.\n\n---\n\n## Historical planning record — 14 December 2026\n\nThe first sections below preserve the original planning decisions and approval history. They were written before implementation began. Later entries document the work that followed.
 
 ## 1. Governance and evidence rules
 
@@ -15,12 +15,12 @@
 - ChatGPT is project director, researcher, content owner, reviewer and documentation maintainer.
 - Claude is the intended code implementation owner after explicit authorisation.
 - One implementation owner at a time. Do not change code, create Claude prompts or initiate implementation without the user's explicit instruction.
-- Current phase is planning/content approval. Coding, browser QA and deployment have not started.
+- Historical status at the time this section was written (14 December 2026): planning and content approval. This was later superseded by the implementation, testing and deployment entries dated 15–18 December.
 - Preserve history. Do not silently overwrite decisions or approved copy.
 - Status vocabulary: **Proposed**, **Approved**, **Implemented (reported)**, **Tested (reported)**, **Independently verified**, **Accepted**, **Closed**, **Deferred**, **Blocked**, **Not started**.
 - A user-approved content item is not proof of implementation or browser verification.
 - Never invent fees, staff numbers, qualifications, results, testimonials, student counts, facilities, accreditations, schedules, email addresses or services.
-- Do not send ZIP updates until planning is complete.
+- Historical planning instruction: do not send ZIP updates until planning is complete. This instruction applied to the planning phase and is no longer an active release task.
 
 ## 2. Project identity and approved sitemap
 
