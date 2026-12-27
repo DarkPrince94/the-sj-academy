@@ -74,10 +74,14 @@ Recorded result at the time: 68 passed, 0 failed. This is not a fresh test run.
 | keyboard: skip link first, visible focus outline | PASS | ('skip', 3) |
 | reduced motion: content visible, marquee stopped | PASS | [True, 'none'] |
 
-## Important note about this report\n\nThe website now uses **Gulzar as its primary Urdu font**, with Qamri as a fallback. The run recorded above checked Qamri, so it does not prove that Gulzar loaded correctly. The `qa.py` check has been updated to look for Gulzar. Run the QA command in [README.md](README.md) to generate fresh results and screenshots.\n\n## Not performed
+## Important note about this report
+
+The website now uses **Gulzar as its primary Urdu font**, with Qamri as a fallback. The run recorded above checked Qamri, so it does not prove that Gulzar loaded correctly. The `qa.py` check has been updated to look for Gulzar. Run the QA command in [README.md](README.md) to generate fresh results and screenshots.\n\nThe form-related rows in this old report also describe an earlier version of the form. The current website validates the enquiry and opens a pre-filled WhatsApp message; the visitor reviews it and presses Send in WhatsApp. The current automated test checks the generated WhatsApp link, not actual message delivery.
+
+## Not performed
 - Safari/Firefox and real phones or tablets; screen-reader testing; Lighthouse/CLS measurement.
 - Reachability of external sites (maps, Instagram, Facebook) and real tel/WhatsApp hand-off: sandbox has no general internet, so only the link targets were checked. The Google Maps embed itself was not rendered.
 - Automatic detection of clipped Urdu dots/diacritics: only visual review of sample screenshots in qa-evidence/.
-- Form delivery: no destination configured, so nothing is sent (by design).
+- Actual WhatsApp message delivery was not tested. The current form opens a pre-filled WhatsApp message; the visitor must press Send. Automated checks inspect the generated link only.
 - Independent verification (the project is not independently verified or accepted).
 - Logo legibility is judged from measured pixel sizes and a visual look at sample screenshots only.
