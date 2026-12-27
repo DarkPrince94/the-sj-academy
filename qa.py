@@ -18,7 +18,11 @@ def path(l,s):return f'/{l}/'+(s+'/' if s else '')
 def read(p):return open(D+p,encoding='utf8').read()
 L=open(R+'/src/content/The_SJ_Academy_Master_Development_Log_v1.3.md',encoding='utf8').read().split('\n')
 names={'Home':'','About':'about','Academics':'academics','Skills & Training':'skills-training','Admissions':'admissions','Contact':'contact'};SEO={'en':{},'ur':{}};g=None
-for ln in L[304:332]:
+in_seo=False
+for ln in L:
+    if ln.startswith('### 8.1 '):in_seo=True;continue
+    if ln.startswith('### 8.2 '):break
+    if not in_seo:continue
     s=ln.strip('#* ')
     if s=='English':g='en'
     elif s=='Urdu':g='ur'
