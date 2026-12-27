@@ -76,7 +76,9 @@ Recorded result at the time: 68 passed, 0 failed. This is not a fresh test run.
 
 ## Important note about this report
 
-The website now uses **Gulzar as its primary Urdu font**, with Qamri as a fallback. The run recorded above checked Qamri, so it does not prove that Gulzar loaded correctly. The `qa.py` check has been updated to look for Gulzar. Run the QA command in [README.md](README.md) to generate fresh results and screenshots.\n\nThe form-related rows in this old report also describe an earlier version of the form. The current website validates the enquiry and opens a pre-filled WhatsApp message; the visitor reviews it and presses Send in WhatsApp. The current automated test checks the generated WhatsApp link, not actual message delivery.
+The website now uses **Gulzar as its primary Urdu font**, with Qamri as a fallback. The run recorded above checked Qamri, so it does not prove that Gulzar loaded correctly. The `qa.py` check has been updated to look for Gulzar. Run the QA command in [README.md](README.md) to generate fresh results and screenshots.
+
+The form-related rows in this old report also describe an earlier version of the form. The current website validates the enquiry and opens a pre-filled WhatsApp message; the visitor reviews it and presses Send in WhatsApp. The current automated test checks the generated WhatsApp link, not actual message delivery.
 
 ## Not performed
 - Safari/Firefox and real phones or tablets; screen-reader testing; Lighthouse/CLS measurement.
