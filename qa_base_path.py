@@ -76,9 +76,15 @@ try:
                 css = page.locator('link[rel="stylesheet"]').first.get_attribute("href")
                 check(f"{language} {slug or 'home'} stylesheet uses Pages path",
                       bool(css and css.startswith(BASE_PATH + "/assets/")), str(css))
-                broken = page.locator("img").evaluate_all(
-                    "(imgs) => imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)"
-                )
+                image_results = page.evaluate("""async () => {
+                    const imgs = [...document.images];
+                    imgs.forEach(img => { img.loading = "eager"; });
+                    return await Promise.all(imgs.map(img =>
+                        img.decode().then(() => ({src: img.src, ok: true}))
+                            .catch(() => ({src: img.src, ok: false}))
+                    ));
+                }""")
+                broken = [item["src"] for item in image_results if not item["ok"]]
                 check(f"{language} {slug or 'home'} images load", not broken, str(broken[:2]))
 
         page.goto(base_url + "/en/admissions/", wait_until="networkidle")
