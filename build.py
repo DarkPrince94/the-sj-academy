@@ -177,6 +177,7 @@ CSS=open(S+'/css/style.css',encoding='utf8').read();JS=open(S+'/js/site.js',enco
 shutil.rmtree(OUT,ignore_errors=True)
 os.makedirs(OUT,exist_ok=True)
 shutil.copy(ROOT+'/google1fcfe7a98b8bf550.html',OUT+'/google1fcfe7a98b8bf550.html')
+shutil.copy(ROOT+'/BingSiteAuth.xml',OUT+'/BingSiteAuth.xml')
 for d in('assets/css','assets/js','assets/fonts','assets/img','en','ur'):os.makedirs(f'{OUT}/{d}',exist_ok=True)
 CSS=CSS.replace('url(/assets/',f'url({BASE_PATH}/assets/')
 open(f'{OUT}/assets/css/style.css','w').write(CSS);open(f'{OUT}/assets/js/site.js','w').write(JS);open(f'{OUT}/assets/js/theme.js','w').write(TH)
