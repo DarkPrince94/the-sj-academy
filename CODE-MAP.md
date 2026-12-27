@@ -1,13 +1,46 @@
 # Code map
-| Path | What it is |
+
+A simple map of the repository. It tells you where to look; it does not explain every line of code.
+
+## Main folders
+
+| Place | What you will find there |
 |---|---|
-| `build.py` | The generator (reads `src/`, writes `dist/`). Sections in order: settings and paths; copy parser (`D`, `G`, `KV`) reading Home/Admissions/Contact from the log; SEO table parser (log section 8.1); `M` interface text per language; page builders `home()`, `admissions()`, `contact()`, `dedicated()` (About/Academics/Skills, parsed by `parse_cp()`); `layout()` (head, SEO tags, header, footer, schema); asset step (fonts, optimised photos, logo variants, favicon, social image); sitemap, robots, 404, root page |
-| `src/content/` | Approved copy: Master Development Log v1.3 and the final About/Academics/Skills copy |
-| `src/assets/img/` | Photos incl. `founder.jpeg` (originals; build resizes to max 1600px) |
-| `src/assets/logo/` | Original logo files. Build crops the clean one, makes the white-lettered dark-edition logo, and cuts the tagline-free header lockups (`logo-header-*.png`) |
-| `src/assets/fonts/` | AA Sameer Qamri (TTF, converted to WOFF2), Anton, Inter |
-| `src/css/style.css` | Themes (`:root`, `[data-theme=dark]`, `.inv` bands), layout, RTL rules, Urdu sizing |
-| `src/js/theme.js` | Auto/Light/Dark and the Karachi-time schedule (loads in `<head>`, no flash) |
-| `src/js/site.js` | Language memory, mobile menu, scroll reveal, form validation and submission |
-| `qa.py` | Automated checks; writes `QA-REPORT.md`, `qa-evidence/` |
-| `dist/` | Generated site (not edited by hand) |
+| `src/content/` | Approved website wording and the Master Development Log. |
+| `src/assets/img/` | Academy photographs and website images. |
+| `src/assets/logo/` | Original logo files. |
+| `src/assets/fonts/` | Font files used by the website. |
+| `src/css/` | Colours, page layout, spacing, responsive design and Urdu right-to-left styling. |
+| `src/js/` | Theme, language menu, mobile menu and enquiry-form behaviour. |
+| `.github/workflows/` | Instructions GitHub Actions follows to test and publish the website. |
+| `qa-evidence/` | Screenshots saved by automated quality checks. |
+| `dist/` | Finished website created by `build.py`. Do not edit this folder by hand. |
+
+## Important files
+
+| File | What it does |
+|---|---|
+| `README.md` | Starting guide for the whole project. |
+| `build.py` | Combines approved text, pictures, styles and scripts to build the website. |
+| `qa.py` | Opens the built website in a browser and checks it automatically. |
+| `requirements.txt` | Lists the Python tools needed by the build. |
+| `CHANGES.md` | Readable history of important project changes. |
+| `QA-REPORT.md` | QA results saved in the repository. |
+| `src/content/The_SJ_Academy_Master_Development_Log_v1.3.md` | Main record of decisions, approved content, implementation and release history. |
+| `src/content/SJ_Academy_About_Academics_Skills_Training_Final_Copy.md` | Approved English and Urdu copy for About, Academics and Skills & Training. |
+
+## How a page is made
+
+1. Approved wording is read from `src/content/`.
+2. `build.py` combines it with images, styles and JavaScript.
+3. Finished pages are written into `dist/`.
+4. GitHub Actions can publish those files to GitHub Pages.
+
+## GitHub Actions
+
+- `.github/workflows/qa.yml` runs quality checks for pull requests and pushes to `main`.
+- `.github/workflows/deploy.yml` builds and publishes the website when changes are pushed to `main`, or when started manually.
+
+## Fonts
+
+Gulzar is the primary Urdu font. AA Sameer Qamri is the fallback. Anton and Inter are used for English typography. Original font files stay in `src/assets/fonts/`.
