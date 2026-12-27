@@ -380,7 +380,7 @@ No measured keyword volumes were supplied. These are approved target phrases/sem
 - Add appropriate `EducationalOrganization` or `LocalBusiness` structured data only for facts that are verified and visible on the page. Do not invent ratings, price, opening exceptions, email, social profiles beyond supplied links, or credentials. Use exact address, phone and hours consistently.
 - Add Open Graph/social sharing metadata where useful, favicons, 404 handling and sitemap. Validate structured data and canonical/hreflang consistency after implementation.
 - Internal-link plan: Home → Academics, Skills & Training, Admissions; About → Academics and Skills & Training; Academics → Admissions; Skills & Training → Admissions; Admissions → Contact; every page → Contact.
-- SEO requirements are specified and metadata approved; implementation and validation remain Not started.
+- Implementation status: the website has foundational on-page technical SEO in place, including page-specific metadata, canonical/hreflang, sitemap, robots.txt and structured data. Automated QA has exercised these generated outputs. Google indexing, search impressions/clicks, ranking performance and live Search Console validation have not yet been measured.
 
 ### 8.5 Local SEO boundaries
 
@@ -576,3 +576,28 @@ Final status: implemented, locally previewed and approved by the owner, pre-merg
 ## 20. Final release and documentation closeout — 18 December 2026
 
 Post-merge verification was rechecked after the initial section 19 entry: GitHub Actions quality-check run #65 completed successfully, including the bilingual build and responsive/content QA. GitHub Pages deployment run #12 completed successfully, with both build and deploy jobs successful. PR #11 is merged; the repository has no open pull requests. The owner approved the local preview and confirmed project completion. Section 19 and the change report were reconciled with these final results. Project release and documentation closeout: **Closed**. No further release actions are outstanding. Independent live visual inspection is not claimed.
+
+
+## 21. QA-gated deployment and development safeguards — 28 December 2026
+
+Owner authorised the next project-improvement phase after the website review. This entry records the documentation baseline and the already completed PR #13 release; it does not authorise unrelated website redesign or content changes.
+
+Pull request [#13](https://github.com/DarkPrince94/the-sj-academy/pull/13), “Gate deployment on QA and add AI development guidance”, was squash-merged into `main` on 28 December 2026. Merge commit: `405867a25d161ed40da530835c2cfe6fba8b0baa858b14e6c77437a2618965cd`.
+
+Implemented in PR #13:
+- Reusable full-site QA workflow for pull requests and deployment.
+- Deployment workflow that waits for QA, builds the site using `BASE_PATH=/the-sj-academy`, verifies the actual Pages path and publishes the tested artifact.
+- A Playwright Pages-path smoke test covering all 12 English/Urdu pages, canonical URLs, stylesheet paths and browser request failures.
+- Weekly Dependabot checks for Python dependencies and GitHub Actions.
+- Shared `AGENTS.md` instructions, Claude and Copilot guidance, and a pull-request checklist.
+- The active `Protect main — require QA` ruleset, requiring a pull request and the `build-and-test` status check, while blocking force pushes and branch deletion.
+
+Verification:
+- Pre-merge quality-check run [#74](https://github.com/DarkPrince94/the-sj-academy/actions/runs/52165640861): **74 passed, 0 failed**.
+- Post-merge deployment run [#17](https://github.com/DarkPrince94/the-sj-academy/actions/runs/52166505407): full website QA **74 passed, 0 failed**; actual Pages-path QA **86 passed, 0 failed**; publish job successful.
+- The successful deployment used the merge commit above.
+- These are automated headless Chromium checks. They do not claim independent Safari/Firefox, physical-device, screen-reader or real WhatsApp-delivery verification.
+
+Scope protection: PR #13 changed development and deployment infrastructure/documentation only. Approved website copy, design, imagery, fonts, navigation, behaviour and public contact details were not changed.
+
+Project status after this release: website is live and its publishing process is QA-gated. The next phase is measurement and maintenance: Search Console and Bing Webmaster Tools setup, a performance/accessibility baseline, and a deliberate decision on local business profile management. These are follow-up tasks, not completed work. Google Business Profile management remains deferred unless the owner explicitly changes that decision.
