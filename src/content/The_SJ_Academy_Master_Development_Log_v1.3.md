@@ -576,3 +576,17 @@ Final status: implemented, locally previewed and approved by the owner, pre-merg
 ## 20. Final release and documentation closeout — 18 December 2026
 
 Post-merge verification was rechecked after the initial section 19 entry: GitHub Actions quality-check run #65 completed successfully, including the bilingual build and responsive/content QA. GitHub Pages deployment run #12 completed successfully, with both build and deploy jobs successful. PR #11 is merged; the repository has no open pull requests. The owner approved the local preview and confirmed project completion. Section 19 and the change report were reconciled with these final results. Project release and documentation closeout: **Closed**. No further release actions are outstanding. Independent live visual inspection is not claimed.
+
+## 21. Bing Webmaster Tools site verification — 28 December 2026
+
+The owner supplied the official `BingSiteAuth.xml` verification file downloaded from Bing Webmaster Tools. Its XML contains Bing's site-verification token; the token is kept only in the verification file and is not reproduced in this project log.
+
+Prepared a narrowly scoped change on branch `seo/bing-webmaster-verification`:
+- Add `BingSiteAuth.xml` at the repository root.
+- Copy it into `dist/` during `build.py`, alongside the existing Google Search Console verification file, so GitHub Pages publishes it at `/the-sj-academy/BingSiteAuth.xml`.
+- Extend automated QA to compare the generated file with the source verification file.
+- No public page content, visual design, assets, navigation or user-facing behaviour changes.
+
+Expected public verification URL: `https://darkprince94.github.io/the-sj-academy/BingSiteAuth.xml`.
+
+Status: Prepared for automated build/QA and Pull Request review. Merge, deployment, Bing verification and owner acceptance remain pending; no publication is claimed.
