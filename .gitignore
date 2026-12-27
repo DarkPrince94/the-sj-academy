@@ -1,0 +1,20 @@
+# Generated website output
+/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Browser-test output generated locally
+/qa-evidence/*.png
+/qa-evidence/*.jpg
+/qa-evidence/*.jpeg
+playwright-report/
+test-results/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

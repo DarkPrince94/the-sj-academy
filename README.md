@@ -15,6 +15,7 @@ This repository contains the website's source files, approved text, images, buil
 - Want the full project decisions and history? Open the [Master Development Log](src/content/The_SJ_Academy_Master_Development_Log_v1.3.md).
 - Want the approved text for About, Academics and Skills & Training? Open [the approved copy](src/content/SJ_Academy_About_Academics_Skills_Training_Final_Copy.md).
 - Prefer Urdu? Start with the [Urdu documentation guide](docs/ur/README.md).
+- Using an AI coding assistant? Read [AGENTS.md](AGENTS.md) first.
 
 ## The website, in simple words
 
@@ -23,7 +24,7 @@ Think of this repository as the website's workshop:
 1. We keep the words, pictures, fonts and design rules in `src/`.
 2. The program `build.py` puts those pieces together.
 3. The finished website is placed in `dist/`.
-4. GitHub Actions builds and publishes the website when approved changes reach `main`.
+4. GitHub Actions checks the website and only publishes it if all required checks pass.
 
 **Important:** Files inside `dist/` are made by the build program. Do not edit them by hand. Change the source files, then build the website again.
 
@@ -83,7 +84,7 @@ Do not double-click an HTML file to preview the site. The website expects to be 
 
 ## Run the quality checks
 
-The automated browser checks use Playwright and Chromium. Install them with:
+The full automated browser checks use Playwright and Chromium. Install them with:
 
 ```bash
 python3 -m pip install playwright
@@ -93,7 +94,18 @@ python3 qa.py
 
 The checks examine page structure, links, SEO information, images, colour contrast, layouts, language switching, menus, forms and other important behaviour. They also create a report and screenshots.
 
-The report in this repository is a record of an earlier run. Read its notes before treating it as proof of the current code. The Urdu font check in `qa.py` has been updated to check Gulzar, the website's current primary Urdu font. Run the checks again to create fresh evidence.
+The report in this repository is a record of an earlier run. Read its notes before treating it as proof of the current code. The Urdu font check in `qa.py` checks Gulzar, the website's current primary Urdu font. Run the checks again to create fresh evidence.
+
+### Check the real GitHub Pages path
+
+GitHub Pages hosts this repository under `/the-sj-academy`. To test that exact path locally, build with the same settings used for deployment:
+
+```bash
+SITE=https://darkprince94.github.io BASE_PATH=/the-sj-academy python3 build.py
+python3 qa_base_path.py
+```
+
+This extra browser check verifies that all 12 language pages, their images, stylesheets, canonical URLs and language switching work under the project path.
 
 ## Where to make common changes
 
@@ -104,16 +116,40 @@ The report in this repository is a record of an earlier run. Read its notes befo
 - **Colours, spacing and page design:** `src/css/style.css`
 - **Menus, language behaviour and forms:** `src/js/`
 - **How pages are assembled:** `build.py`
+- **Full browser QA:** `qa.py`
+- **GitHub Pages path QA:** `qa_base_path.py`
 
 The Home, Admissions and Contact copy, along with SEO information, is read from the Master Development Log. The About, Academics and Skills & Training pages use the approved copy document.
 
 ## Publishing the website
 
-The project uses GitHub Pages. The workflow is in `.github/workflows/deploy.yml`.
+The project uses GitHub Pages. The workflows are in `.github/workflows/`.
 
-When changes are pushed to `main`, GitHub Actions builds the website and publishes the contents of `dist/`. The workflow sets the project-site path automatically.
+When a Pull Request targets `main`, GitHub Actions runs the full build and browser QA.
 
-You normally do not need to upload the contents of `dist/` yourself. In the repository's GitHub settings, Pages should use **GitHub Actions** as its publishing source.
+When changes reach `main`, the publishing workflow:
+1. Runs the same full QA workflow.
+2. Builds the site with the real `/the-sj-academy` project path.
+3. Tests the pages and assets under that path.
+4. Uploads the verified website.
+5. Deploys it to GitHub Pages.
+
+If a required check fails, deployment stops. You normally do not need to upload the contents of `dist/` yourself. In the repository's GitHub settings, Pages should use **GitHub Actions** as its publishing source.
+
+## AI-assisted development
+
+This repository includes shared instructions so different AI coding assistants follow the same project rules:
+
+- [AGENTS.md](AGENTS.md) is the common instruction guide for coding agents.
+- [CLAUDE.md](CLAUDE.md) points Claude to the project's binding rules and working method.
+- [.github/copilot-instructions.md](.github/copilot-instructions.md) gives GitHub Copilot repository-specific guidance.
+
+Suggested roles:
+- **ChatGPT:** planning, explaining trade-offs and reviewing proposed changes.
+- **Claude:** independent audits and implementation proposals.
+- **GitHub Copilot:** inline code explanations, completions and coding assistance in the editor.
+
+These tools are optional; no paid AI service is required by the repository. AI output is not approval: verify it against the project rules and tests. AI agents must not merge or deploy changes automatically.
 
 ## Useful settings
 
@@ -132,6 +168,7 @@ These settings can be supplied before running `build.py`:
 - Do not change approved Academy wording without the owner's approval.
 - Keep passwords, access tokens and other secrets out of Git.
 - Keep the project history. If an old note is no longer current, explain that it is historical instead of pretending it never existed.
+- Do not merge or deploy a Pull Request without the owner's explicit instruction.
 
 ## Documentation languages
 
