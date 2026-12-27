@@ -46,6 +46,7 @@ for l in('en','ur'):
         if s=='contact' and '!2sTHE%20SJ%20ACADEMY!5e0' not in t:bad.append(n+': map embed missing')
 ok('12 pages: lang/dir, single H1, canonical, hreflang, exact SEO title+description, required images, alt text, JSON-LD, OG, favicon, internal links',not bad,bad[:4])
 sm=read('/sitemap.xml');ok('sitemap: 12 URLs, 24 alternates',sm.count('<loc>')==12 and sm.count('xhtml:link')==24)
+ok('Bing Webmaster verification file is copied to site root',read('/BingSiteAuth.xml').strip()==open(R+'/BingSiteAuth.xml',encoding='utf8').read().strip())
 rb=read('/robots.txt');ok('robots.txt allows crawling, references sitemap','Allow: /' in rb and 'Sitemap:' in rb)
 ok('404 page exists (noindex)','noindex' in read('/404.html'));rt=read('/index.html');ok('root offers both language links (crawlable)','href="/en/"' in rt and 'href="/ur/"' in rt)
 a=np.array(Image.open(R+'/src/assets/img/founder.jpeg').convert('L').resize((16,16)),int);b=np.array(Image.open(D+'/assets/img/founder.jpeg').convert('L').resize((16,16)),int)
