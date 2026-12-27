@@ -9,6 +9,9 @@ venv/
 .pytest_cache/
 
 # Browser-test output generated locally
+/qa-evidence/*.png
+/qa-evidence/*.jpg
+/qa-evidence/*.jpeg
 playwright-report/
 test-results/
 
