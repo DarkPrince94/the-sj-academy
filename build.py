@@ -45,7 +45,11 @@ def KV(l,s):
     return o
 PG={'':'Home','about':'About','academics':'Academics','skills-training':'Skills & Training','admissions':'Admissions','contact':'Contact'}
 SEO={'en':{},'ur':{}};g=None
-for ln in L[304:332]:
+in_seo=False
+for ln in L:
+    if ln.startswith('### 8.1 '):in_seo=True;continue
+    if ln.startswith('### 8.2 '):break
+    if not in_seo:continue
     s=ln.strip('#* ')
     if s=='English':g='en'
     elif s=='Urdu':g='ur'
