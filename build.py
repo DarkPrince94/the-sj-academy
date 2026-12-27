@@ -175,6 +175,7 @@ def dedicated(l,slug):
     return o+f'<section class="cta"><div class="w"><p class="big">{E(cs["bold"][0])}</p><p>'+''.join(link(l,x) for x in nxt+['contact'])+'</p></div></section>'
 CSS=open(S+'/css/style.css',encoding='utf8').read();JS=open(S+'/js/site.js',encoding='utf8').read();TH=open(S+'/js/theme.js',encoding='utf8').read()
 shutil.rmtree(OUT,ignore_errors=True)
+os.makedirs(OUT,exist_ok=True)
 shutil.copy(ROOT+'/google1fcfe7a98b8bf550.html',OUT+'/google1fcfe7a98b8bf550.html')
 for d in('assets/css','assets/js','assets/fonts','assets/img','en','ur'):os.makedirs(f'{OUT}/{d}',exist_ok=True)
 CSS=CSS.replace('url(/assets/',f'url({BASE_PATH}/assets/')
