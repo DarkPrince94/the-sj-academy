@@ -43,3 +43,10 @@ The records do not claim independent visual testing across every browser or phys
 - **Deployed:** the publishing workflow completed.
 - **Independently verified:** someone other than the person who made the change checked it.
 - An old note saying something was pending describes that earlier date, not necessarily the current status.
+
+## 28 December 2026 — Bing Webmaster Tools verification
+
+- Added the Bing-provided `BingSiteAuth.xml` verification file at the repository root.
+- Updated the build to publish the file at the GitHub Pages site root, alongside the existing Google verification file.
+- Added an automated QA check that the generated verification file matches its source.
+- No public website content or design changes. Publication and Bing ownership verification remain pending PR review, merge and deployment.
