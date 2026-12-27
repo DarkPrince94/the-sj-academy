@@ -1,13 +1,32 @@
 # The SJ Academy — Master Development Log
 
-**Document version:** 1.3  
-**Last updated:** 18 December 2026 (PKT)  
-**Project stage:** Website implemented, QA-passed and deployed; release closed  
+**Document version:** 1.3 — status and history clarified 28 December 2026  
+**Last updated:** 28 December 2026 (PKT)  
+**Project stage:** Website release closed; final deployment recorded as successful on 18 December 2026  
 **Authority:** User is final decision-maker and acceptance authority.  
 **Project director / content, research and review:** ChatGPT  
-**Intended implementation owner:** Claude (only when explicitly authorised)
+**Implementation history:** See the dated implementation and release entries below.
 
-> This is the authoritative working record established from the available SJ Academy project conversation context on 14 December 2026. It records approved content and decisions, separates approval from implementation, and must be maintained as the project proceeds. No website coding or testing is claimed to have started.
+## Current status — read this first
+
+The website is complete. The final release was approved, merged into `main`, passed the recorded GitHub Actions checks and was deployed to GitHub Pages on **18 December 2026**. The owner confirmed that the project was finished.
+
+This file contains both the original planning record and the later implementation history. Some early sections describe what was true on 14 December 2026, before the website was built. Those early statements are historical snapshots, not the current project status. Later dated entries—especially sections 18, 19 and 20—record what happened afterwards and take priority when describing the final release.
+
+This is the detailed source of truth for approved wording and project decisions. The short guides in the repository help readers find their way; they do not replace this record.
+
+## How to use this document
+
+- **Need the current release status?** Read this opening section and section 20.
+- **Need approved website wording?** Use sections 6–8 and the separate approved-copy document.
+- **Need to understand a design or technical decision?** Find its dated entry in the relevant section.
+- **See an old note saying work was not started or was pending?** Check its date and read the later entries before treating it as current.
+
+---
+
+## Historical planning record — 14 December 2026
+
+The first sections below preserve the original planning decisions and approval history. They were written before implementation began. Later entries document the work that followed.
 
 ## 1. Governance and evidence rules
 
@@ -15,12 +34,12 @@
 - ChatGPT is project director, researcher, content owner, reviewer and documentation maintainer.
 - Claude is the intended code implementation owner after explicit authorisation.
 - One implementation owner at a time. Do not change code, create Claude prompts or initiate implementation without the user's explicit instruction.
-- Current phase is planning/content approval. Coding, browser QA and deployment have not started.
+- Historical status at the time this section was written (14 December 2026): planning and content approval. This was later superseded by the implementation, testing and deployment entries dated 15–18 December.
 - Preserve history. Do not silently overwrite decisions or approved copy.
 - Status vocabulary: **Proposed**, **Approved**, **Implemented (reported)**, **Tested (reported)**, **Independently verified**, **Accepted**, **Closed**, **Deferred**, **Blocked**, **Not started**.
 - A user-approved content item is not proof of implementation or browser verification.
 - Never invent fees, staff numbers, qualifications, results, testimonials, student counts, facilities, accreditations, schedules, email addresses or services.
-- Do not send ZIP updates until planning is complete.
+- Historical planning instruction: do not send ZIP updates until planning is complete. This instruction applied to the planning phase and is no longer an active release task.
 
 ## 2. Project identity and approved sitemap
 
@@ -62,7 +81,7 @@ The Contact page was completed before About at the user's request; this did not 
 - Opening hours: Monday–Friday, 3:00 PM–9:00 PM; Saturday–Sunday closed.
 - Latest corrected address (use exactly; supersedes earlier address wording): **House F 199 A, Bihar Colony, Near Yadgar Fish, behind Bilal Autos, Jamshed Road 3, Karachi.**
 - Urdu address: **مکان نمبر F 199 A، بہار کالونی، یادگار فش کے قریب، بلال آٹوز کے پیچھے، جمشید روڈ نمبر 3، کراچی۔**
-- No public email address has been supplied. Do not invent one; keep any backend email destination configurable.
+- Historical note from the initial discovery (14 December 2026): no public email address had been supplied at that time. On 15 December 2026, the owner approved `thesjacademy@gmail.com`; it was later added to the English and Urdu Contact pages and footer.
 - A dynamic Google Maps embed URL was supplied earlier in project history. Preserve the exact original URL when implementing; retrieve it from the original project source/context rather than guessing.
 
 ## 4. Brand, visual direction and interaction decisions
@@ -367,7 +386,7 @@ No measured keyword volumes were supplied. These are approved target phrases/sem
 
 - Google Business Profile creation/claiming/management is deferred by the user. Do not create, claim, edit or duplicate a profile.
 - Use the exact authoritative address recorded in §3. Do not use superseded address wording.
-- No public email address is approved. Do not invent one.
+- Historical note from the 14 December 2026 planning record: no public email address had been approved at that time. This was superseded on 15 December 2026 when the owner approved `thesjacademy@gmail.com`.
 - Use only the supplied phone, hours, address and social links. No fabricated testimonials, reviews, student counts or service claims.
 
 ## 9. Development and acceptance gates
@@ -463,7 +482,7 @@ Logo links now have an accessible name in both themes. Header logo shows the ful
 
 Google Maps embed: exact URL supplied by owner on 14 December 2026 is used on the Contact pages. Contact form remains preview-only (no destination configured). Domain placeholder https://YOUR-DOMAIN is intentional.
 
-Open items: header logo tagline unreadable at header size (decision: keep, or approve a header lockup), cross-browser/real-device/screen-reader testing, Qamri font licence text (owner approved use on 15 December 2026), form destination, final domain, owner acceptance.
+Historical open-item snapshot from 15 December 2026: header-logo decision, cross-browser/real-device/screen-reader testing, font documentation, form handling, domain and owner acceptance were still being tracked. Later entries record the approved header lockup, WhatsApp enquiry flow, successful GitHub Pages deployment and owner closeout. Cross-browser, real-device and screen-reader testing were not claimed.
 
 15. Header logo change — 15 December 2026
 
@@ -477,7 +496,7 @@ Tested (reported): automated checks by the build author, 68 passing (QA-REPORT.m
 
 Independently verified: NO. Accepted: NO.
 
-Open items: owner confirmation of the header variant; Safari/Firefox/real-device/screen-reader testing; Qamri font licence text; form destination; final domain; independent verification and owner acceptance.
+Historical open-item snapshot from 15 December 2026. The owner later confirmed the header lockup and approved the final release. The remaining independent cross-browser, real-device and screen-reader checks are not claimed as completed; see the final release and QA notes.
 
 
 

@@ -18,7 +18,11 @@ def path(l,s):return f'/{l}/'+(s+'/' if s else '')
 def read(p):return open(D+p,encoding='utf8').read()
 L=open(R+'/src/content/The_SJ_Academy_Master_Development_Log_v1.3.md',encoding='utf8').read().split('\n')
 names={'Home':'','About':'about','Academics':'academics','Skills & Training':'skills-training','Admissions':'admissions','Contact':'contact'};SEO={'en':{},'ur':{}};g=None
-for ln in L[304:332]:
+in_seo=False
+for ln in L:
+    if ln.startswith('### 8.1 '):in_seo=True;continue
+    if ln.startswith('### 8.2 '):break
+    if not in_seo:continue
     s=ln.strip('#* ')
     if s=='English':g='en'
     elif s=='Urdu':g='ur'
@@ -93,7 +97,7 @@ with sync_playwright() as p:
             for l in('en','ur'):
                 for s in SL:
                     pg.goto(B+path(l,s));pg.evaluate("window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})");pg.wait_for_timeout(200);pg.evaluate("window.scrollTo({top:0,behavior:'instant'});document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))")
-                    r=pg.evaluate("()=>({ov:document.documentElement.scrollWidth-innerWidth,th:document.documentElement.dataset.theme,br:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length,f:document.fonts.check('1rem Qamri'),el:[...document.querySelectorAll('body *')].filter(e=>{if(e.closest('.mq,.ghost,.skip'))return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&c.display!=='none'&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.tagName+'.'+e.className).slice(0,3)})")
+                    r=pg.evaluate("()=>({ov:document.documentElement.scrollWidth-innerWidth,th:document.documentElement.dataset.theme,br:[...document.images].filter(i=>i.complete&&!i.naturalWidth).length,f:document.fonts.check('1rem Gulzar'),el:[...document.querySelectorAll('body *')].filter(e=>{if(e.closest('.mq,.ghost,.skip'))return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>0&&c.display!=='none'&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.tagName+'.'+e.className).slice(0,3)})")
                     n=f'{l}/{s or "home"}'
                     if r['ov']>1:iss.append(f'{n} overflow {r["ov"]}px')
                     if r['th']!=th:iss.append(f'{n} theme {r["th"]}')
@@ -101,7 +105,7 @@ with sync_playwright() as p:
                     if r['el']:iss.append(f'{n} element beyond viewport {r["el"]}')
                     if l=='ur' and not r['f']:fo.append(n)
                     if s in('','about'):pg.wait_for_timeout(150);pg.screenshot(path=f'{EV}/{dev}-{th}-{l}-{s or "home"}.jpg',full_page=True,type='jpeg',quality=55)
-            ok(f'{dev}/{th}: 12 pages no horizontal overflow (page-level and element-level), theme applied, no broken images',not iss,iss[:3]);ok(f'{dev}/{th}: no console errors / failed requests',not errs,errs[:2]);ok(f'{dev}/{th}: Qamri font loaded on Urdu pages',not fo,fo[:2]);ctx.close()
+            ok(f'{dev}/{th}: 12 pages no horizontal overflow (page-level and element-level), theme applied, no broken images',not iss,iss[:3]);ok(f'{dev}/{th}: no console errors / failed requests',not errs,errs[:2]);ok(f'{dev}/{th}: Gulzar primary Urdu font loaded on Urdu pages',not fo,fo[:2]);ctx.close()
     for dev in('desktop','tablet','mobile'):
         for th in('light','dark'):
             ctx=br.new_context(**DEV[dev]);ctx.add_init_script(f"try{{localStorage.setItem('sj-theme','{th}')}}catch(e){{}}");pg=ctx.new_page();bl=[]

@@ -1,4 +1,6 @@
 # THE SJ ACADEMY — FINAL APPROVED WEBSITE COPY
+
+This file contains the approved English and Urdu wording for the About, Academics and Skills & Training pages. The wording is source content for the website; it is not a set of instructions for the current development process.
 ## Dedicated Pages: About, Academics, Skills & Training
 **Languages:** English and Urdu  
 **Status:** Final approved copy — 14 December 2026
@@ -263,7 +265,9 @@ Whether you're continuing your education, developing your abilities or looking t
 
 ---
 
-## IMPLEMENTATION NOTES FOR CLAUDE
+## Historical implementation handoff — 14 December 2026 (completed)
+
+The notes below were written for the original implementation handoff. The website has since been built, tested and deployed. These are historical requirements that explain the work; they are not instructions to start a new implementation.
 
 1. Treat all copy above as final approved website content. Use it verbatim; do not rewrite, shorten, paraphrase or silently omit sections.
 2. Implement each page in both English and Urdu.
@@ -274,4 +278,4 @@ Whether you're continuing your education, developing your abilities or looking t
 7. Keep the founder's name as **M. Bilal / ایم بلال**.
 8. The About page must use the supplied `founder.jpeg` photograph.
 9. All three pages must be fully responsive across desktop, laptop, tablet and mobile, in both languages and both themes.
-10. Do not begin implementation until the project owner explicitly authorises it.
+10. Original handoff approval gate. This was relevant before implementation began; the website implementation and release are now complete.
