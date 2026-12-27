@@ -11,7 +11,6 @@ This repository contains the website's source files, approved text, images, buil
 - New to the project? Read this file first.
 - Want to know where something lives? Open [CODE-MAP.md](CODE-MAP.md).
 - Want to see what changed? Open [CHANGES.md](CHANGES.md).
-- Prefer Urdu? Start with the [Urdu documentation guide](docs/ur/README.md).
 - Want to understand the last recorded test run? Open [QA-REPORT.md](QA-REPORT.md).
 - Want the full project decisions and history? Open the [Master Development Log](src/content/The_SJ_Academy_Master_Development_Log_v1.3.md).
 - Want the approved text for About, Academics and Skills & Training? Open [the approved copy](src/content/SJ_Academy_About_Academics_Skills_Training_Final_Copy.md).
