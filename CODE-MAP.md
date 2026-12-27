@@ -13,8 +13,8 @@ A simple map of the repository. It tells you where to look; it does not explain 
 | `src/css/` | Colours, page layout, spacing, responsive design and Urdu right-to-left styling. |
 | `src/js/` | Theme, language menu, mobile menu and enquiry-form behaviour. |
 | `.github/workflows/` | Instructions GitHub Actions follows to test and publish the website. |
-| `.github/ISSUE_TEMPLATE/` | Templates for reporting problems and suggesting work (when present). |
 | `qa-evidence/` | Screenshots saved by automated quality checks. |
+| `docs/ur/` | Beginner-friendly Urdu companion guides for project documentation. |
 | `dist/` | Finished website created by `build.py`. Do not edit this folder by hand. |
 
 ## Important files
