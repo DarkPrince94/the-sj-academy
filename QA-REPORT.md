@@ -87,3 +87,24 @@ The form-related rows in this old report also describe an earlier version of the
 - Actual WhatsApp message delivery was not tested. The current form opens a pre-filled WhatsApp message; the visitor must press Send. Automated checks inspect the generated link only.
 - Independent verification (the project is not independently verified or accepted).
 - Logo legibility is judged from measured pixel sizes and a visual look at sample screenshots only.
+
+
+## Latest CI verification — 28 December 2026
+
+The following results were retrieved from GitHub Actions after pull request #13 was merged. They supplement the historical run above; they do not replace it or imply that every browser/device has been independently tested.
+
+| Workflow | Run | Result | Scope |
+|---|---:|---|---|
+| SJ Academy quality checks | [#74](https://github.com/DarkPrince94/the-sj-academy/actions/runs/52165640861) | **74 passed, 0 failed** | Full Playwright website QA on the pull-request commit `35dd25b857bfabfccfa60ba9594973a4899bf6e7143da4cfd7cd4553f38303b4`. |
+| Build, verify and deploy SJ Academy to GitHub Pages | [#17](https://github.com/DarkPrince94/the-sj-academy/actions/runs/52166505407) | **All jobs successful** | Post-merge full website QA: 74 passed, 0 failed; actual Pages-path smoke test: 86 passed, 0 failed; publish job completed successfully. |
+
+Deployment run #17 tested commit `405867a25d161ed40da530835c2cfe6fba8b0baa858b14e6c77437a2618965cd` on `main`. The Pages-path test checked all 12 English/Urdu pages, canonical URLs, stylesheet paths and browser requests under `/the-sj-academy`.
+
+### Current limitations remain
+
+- The successful CI run uses headless Chromium. It does not establish Safari/Firefox compatibility or testing on physical phones/tablets.
+- Screen-reader testing and an independent accessibility audit remain outstanding.
+- CI verifies the generated WhatsApp hand-off link, not successful message delivery.
+- Third-party destinations and the embedded map are not fully validated by the automated test.
+- Search Console indexing, search impressions, clicks and rankings have not yet been measured.
+- The historical 68-check report above remains historical evidence; the current CI totals are reported separately rather than rewriting the old run.
